@@ -6,15 +6,15 @@ import os, html, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0C6B52"/><circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="17" r="5" fill="#fff"/></svg>'
+LOGO = '<img src="/assets/logo-96.png" alt="" width="34" height="34">'
 UNDERLINE = '<svg class="ul" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 6, 150 4, 296 12" fill="none" stroke="#0C6B52" stroke-width="7" stroke-linecap="round"/><path d="M60 21 C 120 15, 190 14, 250 18" fill="none" stroke="#0C6B52" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>'
 SPARK = '<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12 L9 6 M10 15 L17 10 M8 3 L10 1" stroke="#0C6B52" stroke-width="2.4" stroke-linecap="round"/></svg>'
 COMPASS = '<svg viewBox="0 0 24 24" fill="none" stroke="#0C6B52" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5Z"/></svg>'
-DOODLES = [
-  '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#0C6B52" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 18 L10 10 L17 20 L25 8 L33 19 L41 9 L51 16"/></svg>',
-  '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#6f6c45" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="15" cy="15" r="10"/><path d="M30 15 h20 M44 9 l6 6 -6 6"/></svg>',
-  '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#0C6B52" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M44 8 A 14 14 0 1 0 46 20"/><path d="M45 2 l0 8 -8 0"/></svg>',
-  '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#6f6c45" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6 h26 a6 6 0 0 1 6 6 v4 a6 6 0 0 1 -6 6 h-14 l-8 6 v-6 h-4"/><path d="M44 10 l2 -4 M48 16 h4 M44 22 l2 4"/></svg>',
+ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#0C6B52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.5l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#0C6B52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#0C6B52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#0C6B52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4.1A7.5 7.5 0 1 1 20 11.5z"/><circle cx="9" cy="11.5" r=".9" fill="#0C6B52"/><circle cx="12.5" cy="11.5" r=".9" fill="#0C6B52"/><circle cx="16" cy="11.5" r=".9" fill="#0C6B52"/></svg>',
 ]
 PERSON = '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="44" r="22" fill="#d6cec2"/><path d="M18 112 C 22 82, 42 70, 60 70 C 78 70, 98 82, 102 112" fill="#d6cec2"/></svg>'
 
@@ -141,7 +141,7 @@ e = html.escape
 def mock(kind, L):
     if kind == "day":
         m = L["m_day"]
-        rows = "".join(f'<div class="task"><span class="dot"></span><span>{e(t)}</span><span class="star{"" if s else " off"}">★</span></div>' for t, s in m["rows"])
+        rows = "".join(f'<div class="task"><span class="dot"></span><span class="txt">{e(t)}</span><span class="star{"" if s else " off"}">★</span></div>' for t, s in m["rows"])
         return f'<div class="mock"><div class="mock-title">{e(m["t"])}</div><div class="mock-sub">{e(m["s"])}</div>{rows}<div class="toast">{e(m["toast"])}</div></div>'
     if kind == "season":
         m = L["m_season"]
@@ -160,7 +160,7 @@ def ldjson(L):
     base = "https://kavanaday.com"
     url = base + L["path"]
     graph = [
-        {"@type": "Organization", "@id": base + "/#org", "name": "Kavana", "url": base + "/", "logo": base + "/assets/apple-touch-icon.png",
+        {"@type": "Organization", "@id": base + "/#org", "name": "Kavana", "url": base + "/", "logo": base + "/assets/logo-512.png",
          "founder": {"@id": base + "/#author"}},
         {"@type": "Person", "@id": base + "/#author", "name": L["person_name"], "jobTitle": L["person_job"], "image": base + "/assets/author.jpg",
          "worksFor": {"@id": base + "/#org"}},
@@ -178,13 +178,13 @@ def ldjson(L):
 def page(L):
     a = L["app"]
     side = "".join(f'<div class="side-item{" on" if i == 0 else ""}"><span>{e(n)}</span><small>{e(c)}</small></div>' for i, (n, c) in enumerate(a["side"]))
-    tasks = "".join(f'<div class="task{" done" if d else ""}"><span class="dot"></span><span>{e(t)}</span><span class="star{"" if s else " off"}">★</span></div>' for t, d, s in a["tasks"])
+    tasks = "".join(f'<div class="task{" is-done" if d else ""}"><span class="dot"></span><span class="txt">{e(t)}</span><span class="star{"" if s else " off"}">★</span></div>' for t, d, s in a["tasks"])
     weeks = '<div class="weeks" aria-hidden="true">' + '<i class="past"></i>' * 3 + '<i class="now"></i><i></i><i></i><i class="rest"></i></div>'
     feats = ""
     for i, f in enumerate(L["feats"]):
         feats += f'''
       <div class="feature{" flip" if i % 2 else ""}">
-        <div class="f-text">{DOODLES[i]}<h3>{e(f["h"])}</h3><p>{e(f["p"])}</p><a class="btn sm" href="#join">{e(f["btn"])}</a></div>
+        <div class="f-text"><div class="ficon">{ICONS[i]}</div><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p><a class="btn sm" href="#join">{e(f["btn"])}</a></div>
         <div class="f-card">{mock(f["mock"], L)}</div>
       </div>'''
     steps = "".join(f'<div class="step"><em>{i+1}</em><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(L["steps"]))
@@ -225,7 +225,7 @@ def page(L):
 <meta name="twitter:description" content="{e(L["desc"])}">
 <meta name="twitter:image" content="{base}/assets/og-{L["lang"]}.png">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
