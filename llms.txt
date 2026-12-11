@@ -1,0 +1,26 @@
+# Kavana
+
+> Kavana is a tool-agnostic productivity method by Pavel. Short daily, weekly and seasonal rhythms keep work moving, and a one-sentence intention ("kavana") gives it meaning. It ships first as a ready-made Obsidian vault, then as a Notion template and an app. Status: in development, waitlist open at https://kavanaday.com/.
+
+Kavana – методология продуктивности автора Павла. Короткие ритмы дня, недели и сезона держат дела, а намерение («кавана») даёт им смысл. Сейчас в разработке, открыт лист ожидания.
+
+## Core ideas
+
+- The cycle: Capture → Choose → Do → Review (Поймать, Выбрать, Сделать, Сверить).
+- Daily rhythm: 5 minutes in the morning (intention + three main tasks), 3 minutes in the evening.
+- Weekly review: 30 minutes, weekly score as share of main tasks done; target 70–80%, not 100%.
+- Seasons: 6 weeks of work + 1 rest week, up to three goals with a checkable result; about seven seasons a year.
+- Hard limits: three main tasks a day, up to five active projects, up to three goals per season.
+- Gentle return: after a break, a 10-minute restart; inbox items older than three weeks archive themselves. No guilt, no backlog.
+- AI as a partner: helps sort the inbox and run reviews; the person decides; the method works without AI.
+- Name: in Jewish tradition "keva" is fixed practice and "kavana" is intention; the method joins both.
+
+## Pages
+
+- [Kavana (Russian)](https://kavanaday.com/): main page, waitlist, FAQ
+- [Kavana (English)](https://kavanaday.com/en/): English version
+
+## Status
+
+- Waitlist only. Price not announced yet.
+- Author: Pavel, creator of Kavana.

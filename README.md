@@ -84,3 +84,13 @@ SHEETS_WEBHOOK_URL=... SHEETS_WEBHOOK_SECRET=... npm run dev
 ## Фото автора
 
 Положите вертикальное фото 4:5 (например 1200×1500, JPG до ~300 КБ) в `assets/author.jpg`. Пока файла нет, на его месте аккуратная заглушка.
+
+## SEO, GEO и AEO (v0.4)
+
+- Мета: title, description, canonical, hreflang ru/en/x-default, Open Graph и Twitter-карточка с картинками `assets/og-ru.png`, `assets/og-en.png`.
+- Разметка schema.org (JSON-LD): Organization, Person (автор), WebSite, WebPage, CreativeWork (метод) и FAQPage. Проверка: Google Rich Results Test и validator.schema.org.
+- `robots.txt` явно пускает поисковики и AI-ассистентов (Google, Bing, Яндекс, GPTBot, ClaudeBot, PerplexityBot и другие), `/api/` закрыт.
+- `sitemap.xml` с языковыми версиями, `llms.txt` – краткая выжимка метода для AI-поисковиков.
+- Иконки и `site.webmanifest`, страница 404.
+
+После выкладки на домен: добавьте сайт в Google Search Console и Яндекс Вебмастер, отправьте `https://kavanaday.com/sitemap.xml`.

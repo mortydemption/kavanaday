@@ -6,21 +6,22 @@ import os, html, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#8c2f39"/><circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="17" r="5" fill="#fff"/></svg>'
-UNDERLINE = '<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 6, 150 4, 296 12" fill="none" stroke="#8c2f39" stroke-width="7" stroke-linecap="round"/><path d="M60 21 C 120 15, 190 14, 250 18" fill="none" stroke="#8c2f39" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>'
-SPARK = '<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12 L9 6 M10 15 L17 10 M8 3 L10 1" stroke="#8c2f39" stroke-width="2.4" stroke-linecap="round"/></svg>'
-COMPASS = '<svg viewBox="0 0 24 24" fill="none" stroke="#8c2f39" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5Z"/></svg>'
+LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0C6B52"/><circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="17" r="5" fill="#fff"/></svg>'
+UNDERLINE = '<svg class="ul" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 6, 150 4, 296 12" fill="none" stroke="#0C6B52" stroke-width="7" stroke-linecap="round"/><path d="M60 21 C 120 15, 190 14, 250 18" fill="none" stroke="#0C6B52" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>'
+SPARK = '<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12 L9 6 M10 15 L17 10 M8 3 L10 1" stroke="#0C6B52" stroke-width="2.4" stroke-linecap="round"/></svg>'
+COMPASS = '<svg viewBox="0 0 24 24" fill="none" stroke="#0C6B52" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5Z"/></svg>'
 DOODLES = [
-  '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#8c2f39" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 18 L10 10 L17 20 L25 8 L33 19 L41 9 L51 16"/></svg>',
+  '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#0C6B52" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 18 L10 10 L17 20 L25 8 L33 19 L41 9 L51 16"/></svg>',
   '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#6f6c45" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="15" cy="15" r="10"/><path d="M30 15 h20 M44 9 l6 6 -6 6"/></svg>',
-  '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#8c2f39" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M44 8 A 14 14 0 1 0 46 20"/><path d="M45 2 l0 8 -8 0"/></svg>',
+  '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#0C6B52" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M44 8 A 14 14 0 1 0 46 20"/><path d="M45 2 l0 8 -8 0"/></svg>',
   '<svg class="doodle" viewBox="0 0 54 30" fill="none" stroke="#6f6c45" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6 h26 a6 6 0 0 1 6 6 v4 a6 6 0 0 1 -6 6 h-14 l-8 6 v-6 h-4"/><path d="M44 10 l2 -4 M48 16 h4 M44 22 l2 4"/></svg>',
 ]
 PERSON = '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="44" r="22" fill="#d6cec2"/><path d="M18 112 C 22 82, 42 70, 60 70 C 78 70, 98 82, 102 112" fill="#d6cec2"/></svg>'
 
 RU = dict(
-  lang="ru", path="/", other="/en/", other_label="EN", other_name="English",
-  title="Kavana – система, к которой хочется возвращаться",
+  keywords="методология продуктивности, планирование, ритмы, сезоны, три главных дела, Obsidian, кавана, кева",
+  lang="ru", locale="ru_RU", alt_locale="en_US", path="/", og_alt="Kavana – система, к которой хочется возвращаться", nav_label="Основная навигация", skip="Перейти к содержанию", other="/en/", other_label="EN", other_name="English",
+  title="Kavana – методология продуктивности: ритмы, сезоны и три главных дела",
   desc="Kavana – методология продуктивности, где короткие ритмы держат дела, а намерение даёт им смысл. Запишитесь в лист ожидания.",
   strip_b="Лист ожидания открыт", strip_s="первые получат ранний доступ к Kavana", strip_btn="Записаться",
   nav=[("#how", "Как устроено"), ("#author", "Автор"), ("#faq", "Вопросы")], nav_btn="В лист ожидания",
@@ -52,7 +53,7 @@ RU = dict(
   rhythms=[("День", "5 минут утром, 3 вечером", "Намерение, три главных, вечером строка о дне."), ("Неделя", "30 минут", "Счёт недели, хвосты, результаты на неделю."), ("Сезон", "6 недель и пауза", "До трёх целей с проверяемым результатом."), ("Год", "полдня", "Сферы жизни и то, кем хочешь стать.")],
   author_k="Автор", author_h="Метод, который я веду сам",
   quote="Я перепробовал десятки систем и бросал каждую, как только жизнь сбивала ритм. Kavana я собрал для себя: чтобы к ней хотелось возвращаться, а не стыдно было открывать после пропуска.",
-  sign_name="Павел, автор Kavana", sign_bio="Маркетолог и автоматизатор. Больше десяти лет строю системы для команд и для себя. Веду Kavana каждый день и рассказываю, что работает, а что нет.",
+  sign_name="Павел, автор Kavana", person_name="Павел", person_job="Автор методологии Kavana", sign_bio="Маркетолог и автоматизатор. Больше десяти лет строю системы для команд и для себя. Веду Kavana каждый день и рассказываю, что работает, а что нет.",
   photo_l="Здесь будет ваше фото", photo_s="assets/author.jpg, вертикальное 4:5",
   name_k="Имя", name_h="Откуда название", name_p="В иудаизме есть два слова о практике. Постоянство без намерения превращается в рутину, намерение без постоянства быстро гаснет. Kavana соединяет их.",
   keva=("קבע", "Кева", "То, что повторяется: ритмы, ритуалы, лимиты. Они держат систему, когда сил мало."),
@@ -79,8 +80,9 @@ RU = dict(
 )
 
 EN = dict(
-  lang="en", path="/en/", other="/", other_label="RU", other_name="Русский",
-  title="Kavana – a system you actually want to come back to",
+  keywords="productivity method, planning, rhythms, six-week seasons, three main tasks, Obsidian, kavana, keva",
+  lang="en", locale="en_US", alt_locale="ru_RU", path="/en/", og_alt="Kavana – a system you actually want to come back to", nav_label="Main navigation", skip="Skip to content", other="/", other_label="RU", other_name="Русский",
+  title="Kavana – a productivity method of rhythms, seasons and three main tasks",
   desc="Kavana is a productivity method where short rhythms keep your work moving and intention gives it meaning. Join the waitlist.",
   strip_b="The waitlist is open", strip_s="early sign-ups get first access to Kavana", strip_btn="Join",
   nav=[("#how", "How it works"), ("#author", "Author"), ("#faq", "FAQ")], nav_btn="Join the waitlist",
@@ -108,7 +110,7 @@ EN = dict(
   rhythms=[("Day", "5 min morning, 3 min evening", "An intention, three main tasks, one line about the day."), ("Week", "30 minutes", "Weekly score, loose ends, outcomes for next week."), ("Season", "6 weeks + rest", "Up to three goals with a result you can check."), ("Year", "half a day", "Areas of life and who you want to become.")],
   author_k="The author", author_h="A method I live by myself",
   quote="I tried dozens of systems and quit every one of them the moment life broke my rhythm. I built Kavana for myself: something you want to come back to, not something you're ashamed to open after a break.",
-  sign_name="Pavel, creator of Kavana", sign_bio="Marketer and automation builder. For more than ten years I've been building systems for teams and for myself. I use Kavana every day and share what works and what doesn't.",
+  sign_name="Pavel, creator of Kavana", person_name="Pavel", person_job="Creator of the Kavana method", sign_bio="Marketer and automation builder. For more than ten years I've been building systems for teams and for myself. I use Kavana every day and share what works and what doesn't.",
   photo_l="Your photo goes here", photo_s="assets/author.jpg, portrait 4:5",
   name_k="The name", name_h="Where the name comes from", name_p="Jewish tradition has two words for practice. Routine without intention turns empty, and intention without routine fades fast. Kavana brings them together.",
   keva=("קבע", "Keva", "What repeats: rhythms, rituals, limits. They hold the system up when your energy is low."),
@@ -154,6 +156,25 @@ def mock(kind, L):
     chips = "".join(f"<span>{e(c)}</span>" for c in m["chips"])
     return f'<div class="mock"><div class="bubble me">{e(m["me"])}</div><div class="bubble ai">{e(m["ai"])}<div class="chips">{chips}</div></div></div>'
 
+def ldjson(L):
+    base = "https://kavanaday.com"
+    url = base + L["path"]
+    graph = [
+        {"@type": "Organization", "@id": base + "/#org", "name": "Kavana", "url": base + "/", "logo": base + "/assets/apple-touch-icon.png",
+         "founder": {"@id": base + "/#author"}},
+        {"@type": "Person", "@id": base + "/#author", "name": L["person_name"], "jobTitle": L["person_job"], "image": base + "/assets/author.jpg",
+         "worksFor": {"@id": base + "/#org"}},
+        {"@type": "WebSite", "@id": base + "/#website", "url": base + "/", "name": "Kavana", "inLanguage": ["ru", "en"], "publisher": {"@id": base + "/#org"}},
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": L["title"], "description": L["desc"], "inLanguage": L["lang"],
+         "isPartOf": {"@id": base + "/#website"}, "about": {"@id": url + "#method"}, "author": {"@id": base + "/#author"},
+         "primaryImageOfPage": base + "/assets/og-" + L["lang"] + ".png"},
+        {"@type": "CreativeWork", "@id": url + "#method", "name": "Kavana", "description": L["desc"], "inLanguage": L["lang"],
+         "creator": {"@id": base + "/#author"}, "keywords": L["keywords"]},
+        {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": L["lang"], "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
 def page(L):
     a = L["app"]
     side = "".join(f'<div class="side-item{" on" if i == 0 else ""}"><span>{e(n)}</span><small>{e(c)}</small></div>' for i, (n, c) in enumerate(a["side"]))
@@ -182,32 +203,50 @@ def page(L):
 <title>{e(L["title"])}</title>
 <!-- Сгенерировано src/build.py. Правьте тексты там. Все тексты – черновик до манифеста. -->
 <meta name="description" content="{e(L["desc"])}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="{e(L["person_name"])}">
 <link rel="canonical" href="{base}{L["path"]}">
 <link rel="alternate" hreflang="ru" href="{base}/">
 <link rel="alternate" hreflang="en" href="{base}/en/">
+<link rel="alternate" hreflang="x-default" href="{base}/">
+<meta property="og:site_name" content="Kavana">
 <meta property="og:title" content="{e(L["title"])}">
 <meta property="og:description" content="{e(L["desc"])}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{base}{L["path"]}">
+<meta property="og:locale" content="{L["locale"]}">
+<meta property="og:locale:alternate" content="{L["alt_locale"]}">
+<meta property="og:image" content="{base}/assets/og-{L["lang"]}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(L["og_alt"])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(L["title"])}">
+<meta name="twitter:description" content="{e(L["desc"])}">
+<meta name="twitter:image" content="{base}/assets/og-{L["lang"]}.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{ldjson(L)}</script>
 <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">{e(L["skip"])}</a>
 <div class="strip"><div class="wrap"><b>{e(L["strip_b"])}</b><span>{e(L["strip_s"])}</span><a class="btn light sm" href="#join">{e(L["strip_btn"])}</a></div></div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="{L["path"]}">{LOGO}Kavana</a>
-  <nav class="links">{nav}</nav>
+  <nav class="links" aria-label="{e(L["nav_label"])}">{nav}</nav>
   <div class="nav-right"><a class="lang" href="{L["other"]}">{L["other_label"]}</a><a class="btn sm" href="#join">{e(L["nav_btn"])}</a></div>
 </div></header>
 
-<main>
+<main id="main">
   <section class="hero"><div class="wrap">
     <div class="badge"><i>{COMPASS}</i>{e(L["badge"])}</div>
-    <h1>{e(L["h1_pre"])}<span class="mark">{e(L["h1_mark"])}{UNDERLINE}{SPARK}</span></h1>
+    <h1>{e(L["h1_pre"])}<span class="mark">{e(L["h1_mark"])}{UNDERLINE}</span></h1>
     <p class="lead">{e(L["lead"])}</p>
     <a class="btn" href="#join">{e(L["cta"])}</a>
     <p class="note">{e(L["cta_note"])}</p>
@@ -240,7 +279,7 @@ def page(L):
     <div class="author">
       <div class="photo">
         <div class="ph">{PERSON}<b>{e(L["photo_l"])}</b><small>{e(L["photo_s"])}</small></div>
-        <img src="/assets/author.jpg" alt="{e(L["sign_name"])}" style="position:absolute;inset:0" onerror="this.remove()">
+        <img src="/assets/author.jpg" alt="{e(L["sign_name"])}" width="960" height="1200" loading="lazy" decoding="async" style="position:absolute;inset:0" onerror="this.remove()">
       </div>
       <figure style="margin:0">
         <blockquote class="quote">{e(L["quote"])}</blockquote>
@@ -267,7 +306,7 @@ def page(L):
         <div class="field"><label for="f-name">{e(L["f_name"])} <span>{e(L["f_opt"])}</span></label><input id="f-name" name="name" type="text" autocomplete="given-name" maxlength="80"></div>
         <div class="field"><label for="f-about">{e(L["f_about"])} <span>{e(L["f_opt"])}</span></label><input id="f-about" name="about" type="text" maxlength="160" placeholder="{e(L["f_about_ph"])}"></div>
         <div class="hp" aria-hidden="true"><label>{e(L["f_hp"])} <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn bordo" type="submit">{e(L["f_btn"])}</button>
+        <button class="btn accent" type="submit">{e(L["f_btn"])}</button>
         <p class="form-msg" role="status" aria-live="polite"></p>
         <p class="form-note">{e(L["f_note"])}</p>
       </form>
