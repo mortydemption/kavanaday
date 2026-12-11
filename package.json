@@ -1,0 +1,10 @@
+{
+  "name": "kavana-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kavana – лендинг с листом ожидания (kavanaday.com)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node scripts/dev-server.js"
+  }
+}
