@@ -156,6 +156,11 @@ def mock(kind, L):
     chips = "".join(f"<span>{e(c)}</span>" for c in m["chips"])
     return f'<div class="mock"><div class="bubble me">{e(m["me"])}</div><div class="bubble ai">{e(m["ai"])}<div class="chips">{chips}</div></div></div>'
 
+import hashlib
+def _h(p):
+    return hashlib.md5(open(os.path.join(ROOT, p), "rb").read()).hexdigest()[:8]
+ASSET_V = {"css": _h("assets/styles.css"), "js": _h("assets/app.js")}
+
 def ldjson(L):
     base = "https://kavanaday.com"
     url = base + L["path"]
@@ -232,7 +237,7 @@ def page(L):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <script type="application/ld+json">{ldjson(L)}</script>
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v={ASSET_V["css"]}">
 </head>
 <body>
 <a class="skip" href="#main">{e(L["skip"])}</a>
@@ -328,7 +333,7 @@ def page(L):
   <div class="copy"><span>{e(L["copy"])}</span><a href="{L["other"]}">{e(L["other_name"])}</a></div>
 </div></footer>
 <script>window.KAVANA_T = {json.dumps(js, ensure_ascii=False)};</script>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v={ASSET_V["js"]}" defer></script>
 </body>
 </html>
 '''
