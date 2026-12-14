@@ -1,8 +1,8 @@
 # Kavana Day
 
-> Kavana Day is a daily planner and journal for macOS 14 and later, for Intel and Apple silicon. Try a sample day without creating an account. Your own journal is stored as local Markdown files in a folder you choose, readable in a text editor without an export.
+> Kavana Day is a daily planner and journal for macOS 14+ (Intel and Apple silicon), Windows x64 (Preview) and Linux x86_64 (Preview). Try a sample day without creating an account. Your own journal is stored as local Markdown files in a folder you choose, readable in a text editor without an export.
 
-Kavana Day – приложение для планирования дня на Mac. Начни с намерения и выбери до трёх главных дел. Оставь себе записку на утро. После перерыва пропущенные дни можно оставить пустыми. Записи хранятся в локальной папке на Mac.
+Kavana Day – приложение для планирования дня для macOS, Windows и Linux. Начни с намерения и выбери до трёх главных дел. Оставь себе записку на утро. После перерыва пропущенные дни можно оставить пустыми. Записи хранятся в локальной папке на компьютере.
 
 ## Core ideas
 
@@ -19,6 +19,8 @@ Kavana Day – приложение для планирования дня на 
 
 - [Kavana](https://kavanaday.com/) in Russian
 - [Kavana](https://kavanaday.com/en/) in English
+- [Скачать Kavana Day для macOS, Windows и Linux](https://kavanaday.com/download/)
+- [Download Kavana Day for macOS, Windows and Linux](https://kavanaday.com/download/en/)
 - [Скачать Kavana Day для Mac](https://kavanaday.com/mac/)
 - [Download Kavana Day for Mac](https://kavanaday.com/mac/en/)
 - [File over app by Steph Ango](https://stephango.com/file-over-app)

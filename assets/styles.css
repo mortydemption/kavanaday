@@ -71,10 +71,36 @@ p { margin: 0; }
 .hero .note { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
 
 .hero .note .text-link { white-space: nowrap; }
-.upcoming { display: flex; justify-content: center; align-items: center; gap: 9px; margin-top: 12px; color: var(--text); font-size: 14px; font-weight: 500; }
-.upcoming strong { padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-2); font-size: 12px; line-height: 1.5; font-weight: 600; }
-.mac-copy .upcoming { justify-content: flex-start; margin: 12px 0; }
-@media (max-width: 860px) { .mac-copy .upcoming { justify-content: center; } }
+a.other-platforms { display: block; width: fit-content; margin: 12px 0; }
+@media (max-width: 860px) { a.other-platforms { margin-inline: auto; } }
+
+/* Desktop releases */
+.platforms { max-width: 1020px; padding-block: clamp(44px, 5vw, 72px) clamp(64px, 8vw, 100px); }
+.platforms .sec-head { margin-bottom: 36px; max-width: 850px; }
+.platforms h1 { font-size: clamp(36px, 5vw, 64px); }
+.platforms .sec-head p { text-wrap: balance; }
+.releases { background: var(--soft); border-radius: 26px; padding-inline: clamp(20px, 3.2vw, 44px); }
+.releases article { padding-block: 28px; display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+.releases article + article { border-top: 1px solid #dedbd5; }
+.releases h2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; font-size: 29px; }
+.releases small { color: var(--accent-2); background: #e0ede7; padding: 5px 10px; font: 600 13px/1.35 var(--sans); border-radius: 20px; letter-spacing: 0; }
+.releases p, .releases .text-link { font-size: 15px; }
+.binaries { display: flex; gap: 10px; flex-wrap: wrap; flex: none; }
+.binaries .btn { padding: 15px 21px; gap: 8px; }
+.binaries span { color: #e0f4eb; font-size: 13px; font-weight: 500; }
+.release-check { margin-top: 20px; overflow-wrap: anywhere; }
+.release-check summary { width: fit-content; margin: 0 auto; cursor: pointer; color: var(--accent-2); font-size: 16px; font-weight: 600; padding: 10px; }
+.release-check p { margin: 15px 0 10px; font-size: 16px; }
+@media (max-width: 860px) {
+  .binaries { flex-direction: column; }
+  .binaries .btn { min-width: 202px; }
+}
+@media (max-width: 600px) {
+  .platforms .sec-head p { font-size: 17px; }
+  .releases article { flex-direction: column; align-items: stretch; gap: 16px; padding-block: 24px; }
+  .releases h2 { font-size: 25px; }
+  .releases small { font-size: 12px; }
+}
 
 /* Native 1.8 screenshots. The viewport uses a 900-unit reference width.
    Omit the transparent macOS material sidebar and focus on each section. */
