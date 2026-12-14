@@ -1,0 +1,17 @@
+{
+  "version": "1.9.0",
+  "platforms": {
+    "windows-x86_64-nsis": {
+      "url": "https://kavanaday.com/updates/Kavana-Day-1.9.0-Windows-x64-Setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTekJndUFpSERxbktEYk1VUWFNRFNwVFJBZTdPVFlhNlhCbW9qSHpndTc3d3Z6V2Fqamc0M29GQk9SamhDaTJPa25Rc2lZaVhodUN6Qjd6Y0JuNTc3V0tVdWJvUzE1TUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjU1MTk1CWZpbGU6S2F2YW5hLURheS0xLjkuMC1XaW5kb3dzLXg2NC1TZXR1cC5leGUJdmVyc2lvbjoxLjkuMAp6cmJZaHRxUWhSS3dmWHJvdjZReFNRNlQxZVR0Qkh6SGk5TWhuMllVbCtZQVNWczBhWmJNUTlnaVdIcW9NZVo1K2NMejd2WGUzUTVlMGhuNlNpSU1DUT09Cg=="
+    },
+    "linux-x86_64-deb": {
+      "url": "https://kavanaday.com/updates/Kavana-Day-1.9.0-Linux-amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTekJndUFpSERxbkRETURtb2FsbGVXaTdGUm01ZWFuOUxDQzQyemN2bjNHSm51RE9xWmE1WitzaEd2eDNmbElmVW1sV1piQjJNbVVaSXE4NlFQd01Md0IwTmRWYmNaTUF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjU0NTcwCWZpbGU6S2F2YW5hLURheS0xLjkuMC1MaW51eC1hbWQ2NC5kZWIJdmVyc2lvbjoxLjkuMApoaDk3UXNCNnVpUGtkM1d4Vzd5U08vbUJ3dzZkc1o0WXhvU1hFd2JwZGduT1JhR2k1ZHE3MkJxZnBpSjVGNllLZEFBOHczQWNKZUhKWHhlRHN6aExDUT09Cg=="
+    },
+    "linux-x86_64-appimage": {
+      "url": "https://kavanaday.com/updates/Kavana-Day-1.9.0-Linux-x86_64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTekJndUFpSERxbkg0TktCcTRIVFBVVXBvU3pFM1V6U0kyTCs4SyttNGNHZmRGWTZWY2FJc2loZ1U2dHR0ZWxBNmp6STM5YWhFTlhsZjhmU3ZBVUJYczk1dDJmZ0pLRXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjU0NTcwCWZpbGU6S2F2YW5hLURheS0xLjkuMC1MaW51eC14ODZfNjQuQXBwSW1hZ2UJdmVyc2lvbjoxLjkuMApRWHNEUkFWaUdaSitkcFEvT3luNTJuOG5KNkYzS0d5ZHh0ZlVVSko3Nk9QTzRxeEFKZDBjekZaYWZGdzRzR20yZm1Ha2JCczAzVHFKb2tiZ0VmZjVEdz09Cg=="
+    }
+  }
+}
