@@ -1,8 +1,8 @@
-# Kavana
+# Kavana Day
 
-> Kavana is a tool-agnostic productivity method by Pavel. Short daily, weekly and seasonal rhythms keep work moving, and a one-sentence intention ("kavana") gives it meaning. It ships first as a ready-made Obsidian vault, then as a Notion template and an app. Status: in development, waitlist open at https://kavanaday.com/.
+> Kavana Day is a daily planner and journal for macOS 14 and later, for Intel and Apple silicon. Try a sample day without creating an account. Your own journal is stored as local Markdown files in a folder you choose, readable in a text editor without an export.
 
-Kavana – методология продуктивности автора Павла. Короткие ритмы дня, недели и сезона держат дела, а намерение («кавана») даёт им смысл. Сейчас в разработке, открыт лист ожидания.
+Kavana Day – приложение для планирования дня на Mac. Начни с намерения и выбери до трёх главных дел. Оставь себе записку на утро. После перерыва пропущенные дни можно оставить пустыми. Записи хранятся в локальной папке на Mac.
 
 ## Core ideas
 
@@ -10,17 +10,15 @@ Kavana – методология продуктивности автора Па
 - Daily rhythm: 5 minutes in the morning (intention + three main tasks), 3 minutes in the evening.
 - Weekly review: 30 minutes, weekly score as share of main tasks done; target 70–80%, not 100%.
 - Seasons: 6 weeks of work + 1 rest week, up to three goals with a checkable result; about seven seasons a year.
-- Hard limits: three main tasks a day, up to five active projects, up to three goals per season.
-- Gentle return: after a break, a 10-minute restart; inbox items older than three weeks archive themselves. No guilt, no backlog.
-- AI as a partner: helps sort the inbox and run reviews; the person decides; the method works without AI.
-- Name: in Jewish tradition "keva" is fixed practice and "kavana" is intention; the method joins both.
+- After a break, revisit commitments and start with one action.
+- Each day is a Markdown file. To move a journal, quit the app and copy the entire folder including attachments and history. Keep a separate backup.
+- Optional online update checks do not send the journal contents or file paths.
+- Author: Pavel, creator of Kavana.
 
 ## Pages
 
-- [Kavana (Russian)](https://kavanaday.com/): main page, waitlist, FAQ
-- [Kavana (English)](https://kavanaday.com/en/): English version
-
-## Status
-
-- Waitlist only. Price not announced yet.
-- Author: Pavel, creator of Kavana.
+- [Kavana](https://kavanaday.com/) in Russian
+- [Kavana](https://kavanaday.com/en/) in English
+- [Скачать Kavana Day для Mac](https://kavanaday.com/mac/)
+- [Download Kavana Day for Mac](https://kavanaday.com/mac/en/)
+- [File over app by Steph Ango](https://stephango.com/file-over-app)

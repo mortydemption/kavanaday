@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Собирает index.html (RU) и en/index.html (EN) из одного шаблона.
-Запуск из папки сайта: python3 src/build.py
-Все тексты лежат в словарях RU и EN ниже. Это черновик: после манифеста меняем здесь и пересобираем."""
-import os, html, json
+"""Build both languages of the home and Mac pages with python3 src/build.py."""
+import os, html, json, hashlib
+from pathlib import Path
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -19,35 +19,33 @@ ICONS = [
 PERSON = '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="44" r="22" fill="#d6cec2"/><path d="M18 112 C 22 82, 42 70, 60 70 C 78 70, 98 82, 102 112" fill="#d6cec2"/></svg>'
 
 RU = dict(
-  keywords="методология продуктивности, планирование, ритмы, сезоны, три главных дела, Obsidian, кавана, кева",
-  lang="ru", locale="ru_RU", alt_locale="en_US", path="/", og_alt="Kavana – система, к которой хочется возвращаться", nav_label="Основная навигация", skip="Перейти к содержанию", other="/en/", other_label="EN", other_name="English",
-  title="Kavana – методология продуктивности: ритмы, сезоны и три главных дела",
-  desc="Kavana – методология продуктивности, где короткие ритмы держат дела, а намерение даёт им смысл. Запишитесь в лист ожидания.",
-  strip_b="Лист ожидания открыт", strip_s="первые получат ранний доступ к Kavana", strip_btn="Записаться",
-  nav=[("#how", "Как устроено"), ("#author", "Автор"), ("#faq", "Вопросы")], nav_btn="В лист ожидания",
-  badge="Новая методология продуктивности · скоро",
+  keywords="планирование, Kavana Day, три главных дела, дневник для Mac, Markdown, кавана, кева",
+  lang="ru", locale="ru_RU", alt_locale="en_US", path="/", mac="/mac/", og_alt="Kavana – система, к которой хочется возвращаться", nav_label="Основная навигация", skip="Перейти к содержанию", other="/en/", other_label="EN", other_name="English",
+  title="Kavana – планирование дня, недели и сезона на Mac",
+  desc="Система планирования, к которой можно вернуться после паузы. Попробуй Kavana Day для Mac. Записи хранятся на твоём Mac в обычных файлах Markdown.",
+  strip_b="Kavana Day для Mac", strip_s="Попробуй один день без регистрации", strip_btn="Открыть",
+  nav=[("#how", "Как устроено"), ("#file-over-app", "Твои записи"), ("#author", "Автор"), ("#faq", "Вопросы")], nav_btn="Скачать",
+  badge="Планирование дня, недели и сезона",
   h1_pre="Система, к которой хочется ", h1_mark="возвращаться",
   lead="Kavana держит дела короткими ритмами, а намерение даёт им смысл. Пять минут утром, полчаса в неделю. Выпал на неделю – просто вернись: догонять ничего не нужно.",
-  cta="Записаться в лист ожидания", cta_note="Бесплатно · ранний доступ · без спама",
+  cta="Скачать для Mac", cta_note="macOS 14 или новее · Без аккаунта",
   app=dict(side=[("Сегодня", "3"), ("Входящие", "7"), ("Неделя", ""), ("Сезон", ""), ("Проекты", "4"), ("Ревью", "")],
            date="Четверг, 18 марта", greet="Доброе утро", intent_l="Кавана дня", intent="Сделать главное спокойно, без спешки",
-           tasks=[("Написать первый абзац манифеста", True, True), ("Созвон с командой в 14:00", False, True), ("Собрать страницу ожидания", False, True), ("Ответить на письма", False, False)],
+           tasks=[("Написать первый абзац манифеста", True, True), ("Созвон с командой в 14:00", False, True), ("Подготовить обложку", False, True), ("Ответить на письма", False, False)],
            s1=("2 из 3", "главных дел сделано"), s2=("78%", "счёт недели"), s3="Сезон 1 · неделя 4 из 6"),
   sec1_k="Как устроено", sec1_h="Новый подход к продуктивности", sec1_p="Kavana соединяет дела, цели и ритмы в одну спокойную систему. Она держит тебя в тонусе, но не наказывает за пропуски.",
   feats=[
-    dict(h="Три главных дела в день", p="Каждое утро выбираешь три дела, которые правда двигают тебя вперёд. Четвёртую звезду Kavana не даст: сначала закрой или отпусти одно из трёх.", btn="Хочу так же",
+    dict(h="Три главных дела в день", p="Отметь звёздочкой до трёх дел, на которые хочешь оставить время. Если сегодня важна только одна вещь, начни с неё.", btn="Хочу так же",
          mock="day"),
     dict(h="Сезоны по шесть недель", p="Год делится на сезоны: шесть недель работы и неделя паузы. До трёх целей с понятным результатом. Достаточно долго, чтобы сделать важное, и достаточно коротко, чтобы не потерять фокус.", btn="Спланировать сезон",
          mock="season"),
-    dict(h="Мягкий возврат", p="Жизнь случается. Если выпал из ритма, перезапуск займёт десять минут. Старое само уходит в архив, а ты продолжаешь с сегодняшнего дня, без долгов и чувства вины.", btn="Вернуться в ритм",
-         mock="restart"),
-    dict(h="AI как напарник", p="AI помогает разобрать Входящие и проводит ревью в диалоге: подсказывает, что застряло, и что стоит отпустить. Решаешь ты, а без AI система тоже работает.", btn="Попробовать первым",
-         mock="ai"),
+    dict(h="Мягкий возврат", p="Пропустил неделю? Оставь пустые дни как есть. Выдели десять минут, чтобы проверить договорённости, выбрать главное и сделать первый шаг.", btn="Вернуться в ритм", mock="restart"),
+    dict(h="Записка себе на утро", p="Вечером оставь себе одну строку о том, где остановился. Она появится, когда ты начнёшь следующий день, даже если между записями прошла неделя.", btn="Попробовать на Mac", mock="note"),
   ],
-  m_day=dict(t="Сегодня", s="Три главных уже выбраны", rows=[("Манифест: первый абзац", True), ("Страница ожидания", True), ("Ревью недели", True), ("Купить домен", False)], toast="Четвёртую звезду нельзя. Закрой или отпусти одно из главных."),
-  m_season=dict(t="Сезон 1", s="Неделя 4 из 6 · пауза через 2 недели", goals=[("Запустить лист ожидания", "100 заявок", 64), ("Написать манифест", "готовый текст", 40), ("Ритм каждый день", "5 из 7 дней", 80)]),
-  m_restart=dict(t="Перезапуск за 10 минут", s="Последняя запись 12 дней назад, ничего страшного", rows=[("Входящие старше трёх недель", "ушли в архив сами", True), ("Что сейчас важнее всего?", "одна фраза", True), ("Три главных на сегодня", "выбрать", False)]),
-  m_ai=dict(me="Разбери мои Входящие", ai="Во Входящих 9 записей. Два дела перенесены дважды, предлагаю разбить их на шаги. Три заметки можно сохранить как знания.", chips=["Разбить", "Отпустить", "В проект"]),
+  m_day=dict(t="Сегодня", s="Три главных уже выбраны", rows=[("Манифест: первый абзац", True), ("Обложка для статьи", True), ("Ревью недели", True), ("Купить домен", False)], toast="Чтобы выбрать другое дело, сними одну звезду."),
+  m_season=dict(t="Сезон 1", s="Неделя 4 из 6 · пауза через 2 недели", goals=[("Выпустить сборник", "10 глав", 64), ("Написать манифест", "готовый текст", 40), ("Ритм каждый день", "5 из 7 дней", 80)]),
+  m_restart=dict(t="Перезапуск за 10 минут", s="Последняя запись 12 дней назад, ничего страшного", rows=[("Проверить договорённости", "что ещё актуально", True), ("Что сейчас важнее всего?", "одна фраза", True), ("Три главных на сегодня", "выбрать", False)]),
+  m_note=("Вечер", "На сегодня достаточно. Черновик готов.", "Записка себе", "Начни с третьего абзаца. Там не хватает примера."),
   sec2_k="Цикл", sec2_h="Четыре шага, которые держат всё остальное",
   steps=[("Поймать", "Всё, что пришло в голову, падает во Входящие. Решать сразу не нужно."), ("Выбрать", "Раз в день разбираешь: сделать, запланировать, сохранить или отпустить."), ("Сделать", "Три главных дела. Каждое ведёт к проекту, проект к цели сезона."), ("Сверить", "Короткие ревью по ритмам правят и план, и саму систему.")],
   rhythms=[("День", "5 минут утром, 3 вечером", "Намерение, три главных, вечером строка о дне."), ("Неделя", "30 минут", "Счёт недели, хвосты, результаты на неделю."), ("Сезон", "6 недель и пауза", "До трёх целей с проверяемым результатом."), ("Год", "полдня", "Сферы жизни и то, кем хочешь стать.")],
@@ -58,53 +56,50 @@ RU = dict(
   name_k="Имя", name_h="Откуда название", name_p="В иудаизме есть два слова о практике. Постоянство без намерения превращается в рутину, намерение без постоянства быстро гаснет. Kavana соединяет их.",
   keva=("קבע", "Кева", "То, что повторяется: ритмы, ритуалы, лимиты. Они держат систему, когда сил мало."),
   kavana=("כוונה", "Кавана", "Намерение: одна фраза на день, неделю и сезон. Она не даёт ритму стать пустой привычкой."),
-  join_k="Лист ожидания", join_h="Будь среди первых", join_p="Kavana сейчас в работе. Оставь контакт, и я напишу, когда откроется доступ.",
-  pass_h="Ранний доступ", pass_items=["Хранилище Kavana для Obsidian раньше всех", "Манифест и заметки о том, как собирается система", "Прямая связь с автором", "Возможность повлиять на то, какой станет Kavana"],
-  form_h="Записаться", form_p="Нужен только email или Telegram.",
-  f_name="Имя", f_opt="(необязательно)", f_contact="Email или Telegram", f_contact_ph="you@mail.com или @username", f_about="Чем занимаешься", f_about_ph="Например, дизайнер, учусь, своё дело", f_hp="Не заполняйте",
-  f_btn="Записаться", f_note="Только письмо о запуске и важные новости. Без спама.",
+  files_k="File over app", files_h="Твои записи останутся с тобой",
+  files_p="Представь, что через пять лет ты захочешь перечитать сегодняшний день. Даже если к тому времени ты сменишь планировщик, достаточно открыть папку дневника в Finder и выбрать файл по дате.",
+  files_detail="Kavana Day сохраняет записи в выбранной тобой папке на Mac. Каждый день – обычный текстовый файл Markdown. Его можно читать и править в другом редакторе без экспорта.",
+  files_link="Стеф Анго о принципе File over app (на английском)",
+  folder="Дни", sample="В шесть закрыть ноутбук и испечь яблочный пирог с Лёвой.", sample_label="Фрагмент записи из примера",
   faq_h="Вопросы и ответы",
   faq=[
-    ("Что такое Kavana?", "Методология продуктивности: короткие ритмы дня, недели и сезона, три главных дела в день и намерение, которое даёт этому смысл. Сначала она выйдет как готовое хранилище для Obsidian, потом как шаблон для Notion и своё приложение."),
-    ("Чем это отличается от списка дел?", "Список дел копит задачи. Kavana помогает решить, что из них правда важно сейчас, связывает дела с целями сезона и регулярно возвращает тебя к главному."),
-    ("Нужно ли уметь пользоваться Obsidian?", "Нет. Хранилище открывается готовым: главный экран, подсказки и первые шаги уже внутри. Если Obsidian не твой инструмент, дождись версии для Notion."),
-    ("Что будет, если я выпаду из ритма?", "Ничего страшного. Перезапуск за десять минут, старое само уходит в архив. Kavana сделана для тех, кто уже бросал системы."),
-    ("Это ещё одна обёртка над AI?", "Нет. Система работает и без AI. AI здесь напарник: помогает разобрать Входящие и провести ревью, но решения остаются за тобой."),
-    ("Сколько это будет стоить?", "Цену объявим ближе к запуску. Участники листа ожидания узнают её первыми и получат ранний доступ."),
+    ("Что такое Kavana?", "Метод планирования дня, недели и сезона. Kavana Day – приложение для Mac, где можно попробовать этот метод на примере одного дня и завести собственный дневник."),
+    ("Чем это отличается от списка дел?", "Утром ты выбираешь, на что хочешь оставить время. Затем отмечаешь до трёх главных дел. Вечером решаешь, что перенести на завтра и с чего начать."),
+    ("Нужен ли Obsidian?", "Нет. Kavana Day работает самостоятельно. Выбери «Прожить день с Павлом», чтобы попробовать приложение без настройки папок."),
+    ("Что будет, если я выпаду из ритма?", "Начни с сегодняшнего дня. В «Перезапуске» можно проверить договорённости и выбрать одно действие. Заполнять пропуски не нужно."),
+    ("Где хранятся записи?", "В локальной папке на твоём Mac, в файлах Markdown. Их можно открыть любым текстовым редактором. Сохраняй резервную копию всей папки отдельно."),
   ],
-  final_h="Начни с одного спокойного дня", final_p="Запишись в лист ожидания, и я напишу, когда Kavana будет готова.",
+  final_h="Начни с одного спокойного дня", final_p="Попробуй пример с готовыми делами. Когда захочешь начать свой день, создай дневник на Mac.",
   foot_about="Методология продуктивности, к которой хочется возвращаться.",
-  foot_cols=[("Kavana", [("#how", "Как устроено"), ("#faq", "Вопросы"), ("#join", "Лист ожидания")]), ("Автор", [("#author", "Об авторе")]), ("Язык", [("/en/", "English")])],
+  foot_cols=[("Kavana", [("/#how", "Как устроено"), ("/#faq", "Вопросы"), ("/mac/", "Скачать для Mac"), ("#file-over-app", "File over app")]), ("Автор", [("/#author", "Об авторе"), ("https://t.me/imrofeh", "Telegram")]), ("Язык", [("/en/", "English")])],
   copy="© 2026 Kavana",
-  js=dict(need="Укажи email или Telegram, например you@mail.com или @username.", sending="Отправляем…", fail="Не получилось отправить. Попробуй ещё раз через минуту.", doneTitle="Ты в списке", doneText="Спасибо! Напишу, когда откроется доступ."),
 )
-
 EN = dict(
-  keywords="productivity method, planning, rhythms, six-week seasons, three main tasks, Obsidian, kavana, keva",
-  lang="en", locale="en_US", alt_locale="ru_RU", path="/en/", og_alt="Kavana – a system you actually want to come back to", nav_label="Main navigation", skip="Skip to content", other="/", other_label="RU", other_name="Русский",
-  title="Kavana – a productivity method of rhythms, seasons and three main tasks",
-  desc="Kavana is a productivity method where short rhythms keep your work moving and intention gives it meaning. Join the waitlist.",
-  strip_b="The waitlist is open", strip_s="early sign-ups get first access to Kavana", strip_btn="Join",
-  nav=[("#how", "How it works"), ("#author", "Author"), ("#faq", "FAQ")], nav_btn="Join the waitlist",
-  badge="A new productivity method · coming soon",
+  keywords="daily planner, Kavana Day, priorities, Mac journal, Markdown, kavana, keva",
+  lang="en", locale="en_US", alt_locale="ru_RU", path="/en/", mac="/mac/en/", og_alt="Kavana – a system you actually want to come back to", nav_label="Main navigation", skip="Skip to content", other="/", other_label="RU", other_name="Русский",
+  title="Kavana – daily, weekly and seasonal planning for Mac",
+  desc="A planning method you can return to after a break. Try Kavana Day for Mac and keep your journal in plain Markdown files on your Mac.",
+  strip_b="Kavana Day for Mac", strip_s="Try a sample day without an account", strip_btn="Explore",
+  nav=[("#how", "How it works"), ("#file-over-app", "Your files"), ("#author", "Author"), ("#faq", "FAQ")], nav_btn="Download",
+  badge="Daily, weekly and seasonal planning",
   h1_pre="A system you actually want to ", h1_mark="come back to",
   lead="Kavana keeps your work moving with short rhythms, and intention gives it meaning. Five minutes in the morning, thirty minutes a week. Missed a week? Just come back. There is nothing to catch up on.",
-  cta="Join the waitlist", cta_note="Free · early access · no spam",
+  cta="Download for Mac", cta_note="macOS 14 or later · No account required",
   app=dict(side=[("Today", "3"), ("Inbox", "7"), ("Week", ""), ("Season", ""), ("Projects", "4"), ("Reviews", "")],
            date="Thursday, March 18", greet="Good morning", intent_l="Today's kavana", intent="Do the important thing, calmly",
-           tasks=[("Write the first paragraph of the manifesto", True, True), ("Team call at 2 pm", False, True), ("Build the waitlist page", False, True), ("Reply to email", False, False)],
+           tasks=[("Write the first paragraph of the manifesto", True, True), ("Team call at 2 pm", False, True), ("Prepare the cover", False, True), ("Reply to email", False, False)],
            s1=("2 of 3", "main tasks done"), s2=("78%", "weekly score"), s3="Season 1 · week 4 of 6"),
   sec1_k="How it works", sec1_h="A new approach to productivity", sec1_p="Kavana brings tasks, goals and rhythms into one calm system. It keeps you going without punishing you for the days you miss.",
   feats=[
-    dict(h="Three main tasks a day", p="Every morning you pick three tasks that truly move you forward. Kavana won't give you a fourth star: close or release one of the three first.", btn="I want this", mock="day"),
+    dict(h="Three main tasks a day", p="Star up to three tasks you want to make time for. If only one thing matters today, start there.", btn="I want this", mock="day"),
     dict(h="Six-week seasons", p="The year is split into seasons: six weeks of work and one week of rest. Up to three goals with a clear result. Long enough to finish something real, short enough to stay focused.", btn="Plan a season", mock="season"),
-    dict(h="Gentle return", p="Life happens. If you fall off the rhythm, a restart takes ten minutes. Old items archive themselves and you pick up from today, with no backlog and no guilt.", btn="Get back on track", mock="restart"),
-    dict(h="AI as a partner", p="AI helps you sort the Inbox and walks you through reviews in a conversation: what's stuck and what to let go. You decide, and the system works without AI too.", btn="Try it first", mock="ai"),
+    dict(h="A gentle return", p="Missed a week? Leave those days blank. Take ten minutes to check your commitments, choose what matters and take one step.", btn="Get back on track", mock="restart"),
+    dict(h="A note for tomorrow", p="Before you finish for the day, write one line about where you left off. It’ll be there the next time you start a day, even if a week goes by.", btn="Try it on Mac", mock="note"),
   ],
-  m_day=dict(t="Today", s="Three main tasks picked", rows=[("Manifesto: first paragraph", True), ("Waitlist page", True), ("Weekly review", True), ("Buy the domain", False)], toast="No fourth star. Close or release one of your main tasks."),
-  m_season=dict(t="Season 1", s="Week 4 of 6 · rest week in 2 weeks", goals=[("Launch the waitlist", "100 sign-ups", 64), ("Write the manifesto", "final text", 40), ("Daily rhythm", "5 of 7 days", 80)]),
-  m_restart=dict(t="10-minute restart", s="Last entry 12 days ago, and that's fine", rows=[("Inbox items older than three weeks", "archived on their own", True), ("What matters most right now?", "one sentence", True), ("Three main tasks for today", "pick them", False)]),
-  m_ai=dict(me="Sort my Inbox", ai="You have 9 items. Two tasks were postponed twice, so I suggest breaking them into steps. Three notes can be saved as knowledge.", chips=["Break down", "Let go", "Add to project"]),
+  m_day=dict(t="Today", s="Three main tasks picked", rows=[("Manifesto: first paragraph", True), ("Article cover", True), ("Weekly review", True), ("Buy the domain", False)], toast="Remove a star to choose a different priority."),
+  m_season=dict(t="Season 1", s="Week 4 of 6 · rest week in 2 weeks", goals=[("Publish a collection", "10 chapters", 64), ("Write the manifesto", "final text", 40), ("Daily rhythm", "5 of 7 days", 80)]),
+  m_restart=dict(t="10-minute restart", s="Last entry 12 days ago, and that's fine", rows=[("Check commitments", "what still matters", True), ("What matters most right now?", "one sentence", True), ("Three main tasks for today", "pick them", False)]),
+  m_note=("Evening", "The draft is done. That’s enough for today.", "Note to self", "Start at paragraph three. It needs an example."),
   sec2_k="The cycle", sec2_h="Four steps that hold everything else",
   steps=[("Capture", "Anything on your mind lands in the Inbox. No decisions yet."), ("Choose", "Once a day you sort it: do, schedule, keep, or let go."), ("Do", "Three main tasks. Each leads to a project, each project to a season goal."), ("Review", "Short reviews on a rhythm adjust the plan and the system itself.")],
   rhythms=[("Day", "5 min morning, 3 min evening", "An intention, three main tasks, one line about the day."), ("Week", "30 minutes", "Weekly score, loose ends, outcomes for next week."), ("Season", "6 weeks + rest", "Up to three goals with a result you can check."), ("Year", "half a day", "Areas of life and who you want to become.")],
@@ -115,25 +110,23 @@ EN = dict(
   name_k="The name", name_h="Where the name comes from", name_p="Jewish tradition has two words for practice. Routine without intention turns empty, and intention without routine fades fast. Kavana brings them together.",
   keva=("קבע", "Keva", "What repeats: rhythms, rituals, limits. They hold the system up when your energy is low."),
   kavana=("כוונה", "Kavana", "Intention: one sentence for the day, the week, the season. It keeps the rhythm from becoming a hollow habit."),
-  join_k="Waitlist", join_h="Be one of the first", join_p="Kavana is being built right now. Leave your contact and I'll write when access opens.",
-  pass_h="Early access", pass_items=["The Kavana vault for Obsidian before anyone else", "The manifesto and notes on how the system is built", "A direct line to the author", "A say in what Kavana becomes"],
-  form_h="Join the waitlist", form_p="Just an email or a Telegram handle.",
-  f_name="Name", f_opt="(optional)", f_contact="Email or Telegram", f_contact_ph="you@mail.com or @username", f_about="What do you do", f_about_ph="For example: designer, student, founder", f_hp="Leave empty",
-  f_btn="Join", f_note="Only the launch email and important news. No spam.",
+  files_k="File over app", files_h="Your journal stays yours",
+  files_p="Imagine wanting to read today’s entry five years from now. Even if you’ve switched planners by then, just open your journal folder in Finder and look for the date.",
+  files_detail="Kavana Day saves each day as a plain Markdown file in a folder you choose on your Mac. You can read and edit it in another text editor without exporting anything.",
+  files_link="Read File over app by Steph Ango",
+  folder="Дни", sample="Close the laptop at six and bake an apple pie with Leo.", sample_label="Excerpt from the sample day",
   faq_h="Questions, answered",
   faq=[
-    ("What is Kavana?", "A productivity method: short daily, weekly and seasonal rhythms, three main tasks a day, and an intention that gives it all meaning. It ships first as a ready-made Obsidian vault, then as a Notion template and an app of its own."),
-    ("How is it different from a to-do list?", "A to-do list collects tasks. Kavana helps you decide which of them really matter now, ties tasks to your season goals, and brings you back to what's important on a regular rhythm."),
-    ("Do I need to know Obsidian?", "No. The vault opens ready to use: a home screen, hints and first steps are already inside. If Obsidian isn't your tool, wait for the Notion version."),
-    ("What if I fall off the rhythm?", "That's fine. A ten-minute restart, and old items archive themselves. Kavana is made for people who have quit systems before."),
-    ("Is this just another AI wrapper?", "No. The system works without AI. Here AI is a partner that helps you sort the Inbox and run reviews, but the decisions stay yours."),
-    ("How much will it cost?", "We'll announce the price closer to launch. People on the waitlist will hear it first and get early access."),
+    ("What is Kavana?", "A method for planning your day, week and season. Kavana Day is the Mac app where you can try a sample day and start a journal of your own."),
+    ("How is it different from a to-do list?", "Start with what you want to make time for. Pick up to three priorities. In the evening, decide what to carry over and where to start tomorrow."),
+    ("Do I need Obsidian?", "No. Kavana Day runs on its own. Choose “Try Pavel’s day” to explore it without setting up a folder."),
+    ("What if I miss a week?", "Start with today. Restart helps you revisit commitments and choose one action. Leave the missed days blank."),
+    ("Where are my entries stored?", "In a local folder on your Mac, as Markdown files. You can open them in any text editor. Keep a separate backup of the whole folder."),
   ],
-  final_h="Start with one calm day", final_p="Join the waitlist and I'll write when Kavana is ready.",
+  final_h="Start with one quiet day", final_p="Explore the sample day. When you’re ready, create your own journal on your Mac.",
   foot_about="A productivity method you actually want to come back to.",
-  foot_cols=[("Kavana", [("#how", "How it works"), ("#faq", "FAQ"), ("#join", "Waitlist")]), ("Author", [("#author", "About the author")]), ("Language", [("/", "Русский")])],
+  foot_cols=[("Kavana", [("/en/#how", "How it works"), ("/en/#faq", "FAQ"), ("/mac/en/", "Download for Mac"), ("#file-over-app", "File over app")]), ("Author", [("/en/#author", "About the author"), ("https://t.me/imrofeh", "Telegram")]), ("Language", [("/", "Русский")])],
   copy="© 2026 Kavana",
-  js=dict(need="Please enter an email or a Telegram handle, like you@mail.com or @username.", sending="Sending…", fail="Couldn't send it. Please try again in a minute.", doneTitle="You're on the list", doneText="Thank you! I'll write when access opens."),
 )
 
 e = html.escape
@@ -152,14 +145,115 @@ def mock(kind, L):
         m = L["m_restart"]
         rows = "".join(f'<div class="check{" ok" if ok else ""}"><span class="box"></span><div>{e(t)}<small>{e(s)}</small></div></div>' for t, s, ok in m["rows"])
         return f'<div class="mock"><div class="mock-title">{e(m["t"])}</div><div class="mock-sub">{e(m["s"])}</div>{rows}</div>'
-    m = L["m_ai"]
-    chips = "".join(f"<span>{e(c)}</span>" for c in m["chips"])
-    return f'<div class="mock"><div class="bubble me">{e(m["me"])}</div><div class="bubble ai">{e(m["ai"])}<div class="chips">{chips}</div></div></div>'
+    label, line, title, note = map(e, L["m_note"])
+    return f'<div class="mock"><div class="mock-title">{label}</div><p>{line}</p><div class="letter"><b>{title}</b><p>{note}</p></div></div>'
 
-import hashlib
 def _h(p):
     return hashlib.md5(open(os.path.join(ROOT, p), "rb").read()).hexdigest()[:8]
-ASSET_V = {"css": _h("assets/styles.css"), "js": _h("assets/app.js")}
+ASSET_V = {"css": _h("assets/styles.css")}
+
+
+BASE = "https://kavanaday.com"
+# Read release metadata without writing to the signed feed.
+feed = ET.parse(Path(ROOT, "updates/appcast.xml"))
+item = feed.find("channel/item")
+release = item.find("enclosure")
+dmg = release.attrib["url"].removeprefix(BASE)
+binary = Path(ROOT, dmg.lstrip("/"))
+if not dmg.startswith("/updates/") or binary.stat().st_size != int(release.attrib["length"]):
+    raise ValueError("Release file does not match the update feed")
+sha = hashlib.sha256(binary.read_bytes()).hexdigest()
+version = item.findtext("{*}shortVersionString")
+build = item.findtext("{*}version")
+min_os = item.findtext("{*}minimumSystemVersion").removesuffix(".0")
+size = f"{binary.stat().st_size/1_000_000:.1f}"
+source = "https://stephango.com/file-over-app"
+
+MAC_RU = dict(
+  title="Скачать Kavana Day для Mac – дневник и планировщик",
+  desc="Скачай Kavana Day для macOS. Попробуй один день без регистрации. Твои записи остаются в локальной папке на Mac в формате Markdown.",
+  nav=[("/#how", "О методе"), ("#start", "Первый запуск"), ("#file-over-app", "Твои записи"), ("#faq", "Вопросы")],
+  badge="Приложение для macOS", headline="Kavana Day", platform="для Mac",
+  intro="Выбери, на что хочешь оставить время сегодня. Отметь до трёх главных дел, а вечером оставь себе записку на утро. Она дождётся тебя даже после паузы.",
+  download="Скачать для Mac", format=f"DMG · {size.replace('.', ',')} МБ", requirements=f"macOS {min_os} или новее · Apple Silicon и Intel",
+  files_hint="Записи хранятся на твоём Mac", preview="Приветственный экран Kavana Day с примером дня",
+  go="Первый запуск", step_title="Попробуй один день", step_desc="Регистрация не нужна. Для знакомства хватит встроенного примера.",
+  instructions=[("Установи", "Открой скачанный DMG и перетащи Kavana Day в «Программы». Если у тебя уже есть Kavana Day, сначала закрой приложение."),
+                ("Открой пример", "Запусти Kavana Day из «Программ» и выбери «Прожить день с Павлом». Все дела уже внутри. Можно попробовать, ничего не сохраняя в свой дневник."),
+                ("Перейди к утру", "Оставь себе записку «Начни с третьего абзаца». Получилось найти её на следующее утро? В примере оба дня можно пройти сразу.")],
+  help="На каком шаге пришлось задуматься?", feedback="Рассказать Павлу в Telegram", privacy="Личные записи присылать не нужно.",
+  faq_h="Полезно знать", verify="Проверить скачанный файл", verify_text="Сравни SHA-256 образа с контрольной суммой ниже. Версия доступна в ленте обновлений приложения.", feed="Лента обновлений",
+  faq=[
+   ("Как начать свой дневник?", "Выбери «Создать дневник…» и укажи отдельную локальную папку вне iCloud и других сервисов синхронизации. Если у тебя уже есть дневник Kavana Day, открой его папку через ⌘O. Данные из примера временные."),
+   ("Можно ли перенести записи на другой Mac?", "Да. Закрой приложение, скопируй всю папку дневника вместе с вложениями и историей, затем открой её на другом Mac через ⌘O. Отдельно храни резервную копию. Само приложение файлы не шифрует."),
+   ("Что передаётся через интернет?", "Дневник работает без сети. При проверке обновлений сайт получает IP-адрес и заголовки запроса, включая версию приложения. Содержимое дневника и пути к файлам остаются на Mac. Проверку можно отключить в настройках."),
+   ("Как поменять язык?", "Нажми ⌘, и выбери «Язык / Language». Интерфейс доступен на русском и английском. Текст записей и имена папок сохраняются при смене языка.")],
+)
+MAC_EN = dict(
+  title="Download Kavana Day for Mac – daily planner and journal",
+  desc="Download Kavana Day for macOS. Try a sample day without an account. Keep your journal in local Markdown files on your Mac.",
+  nav=[("/en/#how", "The method"), ("#start", "Getting started"), ("#file-over-app", "Your files"), ("#faq", "FAQ")],
+  badge="macOS app", headline="Kavana Day", platform="for Mac",
+  intro="Decide what you want to make time for today. Pick up to three priorities and leave yourself a note for the morning. It’ll be there even if you skip a few days.",
+  download="Download for Mac", format=f"DMG · {size} MB", requirements=f"macOS {min_os} or later · Apple silicon and Intel",
+  files_hint="Your journal stays on your Mac", preview="Kavana Day welcome screen with a sample day",
+  go="Getting started", step_title="Try a day in Kavana", step_desc="No account needed. The sample day comes with its own tasks.",
+  instructions=[("Install the app", "Open the downloaded DMG and drag Kavana Day to Applications. If you already have a copy running, quit it first."),
+                ("Open the example", "Open Kavana Day from Applications and choose “Try Pavel’s day”. For English, press ⌘, and choose English under Язык / Language."),
+                ("Look ahead", "Leave yourself a note that says “Start at paragraph three”. Can you find it the next morning? You can try both days in one sitting.")],
+  help="Where did you get stuck?", feedback="Tell Pavel on Telegram", privacy="Please keep your journal entries private.",
+  faq_h="Good to know", verify="Verify the download", verify_text="Compare the SHA-256 hash of the disk image with the checksum below. You can also find this version in the app’s update feed.", feed="Update feed",
+  faq=[
+   ("How do I start my own journal?", "Choose “Create journal…” and select a separate local folder outside iCloud and other sync services. If you already have a Kavana Day folder, open it with ⌘O. The sample day is temporary."),
+   ("Can I move my entries to another Mac?", "Yes. Quit Kavana Day, copy the entire journal folder including attachments and history, then open the copy on your other Mac with ⌘O. Keep a separate backup. The app does not encrypt the files."),
+   ("What does the app send over the internet?", "Your journal works offline. Update checks send your IP address and request headers including the app version to the site. Your journal and file paths stay on your Mac. You can turn checks off in Settings."),
+   ("Can I switch languages?", "Press ⌘, and choose English or Russian under Язык / Language. Reopen the app to refresh the macOS menus. Your writing stays as you entered it. Folder names remain in Russian.")],
+)
+
+def files_panel(L):
+    return f'''
+  <section class="sec ownership" id="file-over-app"><div class="wrap">
+    <div class="files-panel">
+      <div><span class="kicker" lang="en">File over app</span>
+        <h2>{e(L["files_h"])}</h2><p>{e(L["files_p"])}</p><p>{e(L["files_detail"])}</p>
+        <a class="text-link" href="{source}" hreflang="en">{e(L["files_link"])} <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="file-card"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>{e(L["folder"])} <span>/</span> 2026-12-14.md</figcaption>
+        <p>{e(L["sample"])}</p><small>{e(L["sample_label"])}</small>
+      </figure>
+    </div>
+  </div></section>'''
+
+def mac_page(L):
+    ru = L["lang"] == "ru"
+    other = EN if ru else RU
+    M = dict(L, **(MAC_RU if ru else MAC_EN))
+    M.update(path=L["mac"], other=other["mac"], home=L["path"],
+             foot_cols=L["foot_cols"][:-1] + [(L["foot_cols"][-1][0], [(other["mac"], L["other_name"])])])
+    steps = "".join(f'<li class="step"><em>{i}</em><h3>{e(h)}</h3><p>{e(t)}</p></li>' for i,(h,t) in enumerate(M["instructions"],1))
+    verify = f'''<details><summary>{e(M["verify"])}</summary><p>{e(M["verify_text"])}</p>
+      <p>Kavana Day {version} ({build}) · <a class="text-link" href="/updates/appcast.xml">{e(M["feed"])}</a></p>
+      <code class="checksum">{sha}</code></details>'''
+    return header(M, True) + f'''
+  <section class="mac-hero" id="download"><div class="wrap">
+    <div class="mac-copy">
+      <div class="badge"><i>{COMPASS}</i>{e(M["badge"])} · {version}</div>
+      <h1>{e(M["headline"])}<br><span class="mark">{e(M["platform"])}{UNDERLINE}</span></h1>
+      <p class="lead">{e(M["intro"])}</p>
+      <a class="btn download" download href="{dmg}"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{e(M["download"])}</a>
+      <small>{e(M["requirements"])}<br>{e(M["format"])}</small>
+      <a class="text-link" href="#file-over-app">{e(M["files_hint"])} <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="window"><div aria-hidden="true"><i></i><i></i><i></i></div><img fetchpriority="high" width="900" height="664" src="/assets/welcome-{L['lang']}.png" alt="{e(M['preview'])}"></div>
+  </div></section>
+  <section id="start" class="sec start"><div class="wrap">
+    <div class="sec-head"><span class="kicker">{e(M["go"])}</span><h2>{e(M["step_title"])}</h2><p>{e(M["step_desc"])}</p></div>
+    <ol class="cycle">{steps}</ol>
+    <div class="feedback"><b>{e(M["help"])}</b> <a class="text-link" href="https://t.me/imrofeh">{e(M["feedback"])} ↗</a><small>{e(M["privacy"])}</small></div>
+  </div></section>
+{files_panel(M)}
+  <section class="sec mac-faq" id="faq"><div class="wrap faq"><h2>{e(M["faq_h"])}</h2><div>{questions(M)}{verify}</div></div></section>
+''' + footer(M)
 
 def ldjson(L):
     base = "https://kavanaday.com"
@@ -178,57 +272,51 @@ def ldjson(L):
         {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": L["lang"], "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]},
     ]
+    if L["path"] == L["mac"]:
+        graph[3]["about"] = {"@id": url + "#app"}
+        graph[4] = {"@type": "SoftwareApplication", "@id": url + "#app", "name": "Kavana Day",
+                    "operatingSystem": f"macOS {min_os}+", "applicationCategory": "ProductivityApplication",
+                    "author": {"@id": base + "/#author"}, "url": url, "description": L["desc"],
+                    "softwareVersion": version, "downloadUrl": base + dmg, "inLanguage": ["ru","en"],
+                    "screenshot": base + "/assets/welcome-" + L["lang"] + ".png"}
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
 
-def page(L):
-    a = L["app"]
-    side = "".join(f'<div class="side-item{" on" if i == 0 else ""}"><span>{e(n)}</span><small>{e(c)}</small></div>' for i, (n, c) in enumerate(a["side"]))
-    tasks = "".join(f'<div class="task{" is-done" if d else ""}"><span class="dot"></span><span class="txt">{e(t)}</span><span class="star{"" if s else " off"}">★</span></div>' for t, d, s in a["tasks"])
-    weeks = '<div class="weeks" aria-hidden="true">' + '<i class="past"></i>' * 3 + '<i class="now"></i><i></i><i></i><i class="rest"></i></div>'
-    feats = ""
-    for i, f in enumerate(L["feats"]):
-        feats += f'''
-      <div class="feature{" flip" if i % 2 else ""}">
-        <div class="f-text"><div class="ficon">{ICONS[i]}</div><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p><a class="btn sm" href="#join">{e(f["btn"])}</a></div>
-        <div class="f-card">{mock(f["mock"], L)}</div>
-      </div>'''
-    steps = "".join(f'<div class="step"><em>{i+1}</em><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(L["steps"]))
-    rhythms = "".join(f'<div class="rhythm"><b>{e(h)}</b><span>{e(t)}</span><p>{e(p)}</p></div>' for h, t, p in L["rhythms"])
+def header(L, is_mac=False):
     nav = "".join(f'<a href="{h}">{e(t)}</a>' for h, t in L["nav"])
-    faq = "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for i, (q, ans) in enumerate(L["faq"]))
-    pass_items = "".join(f"<li>{e(x)}</li>" for x in L["pass_items"])
-    cols = "".join('<div><h4>' + e(h) + '</h4><ul>' + "".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in items) + '</ul></div>' for h, items in L["foot_cols"])
-    js = L["js"]
-    base = "https://kavanaday.com"
+    ru, en = (RU["mac"], EN["mac"]) if is_mac else ("/", "/en/")
+    target = dmg if is_mac else L["mac"]
+    download_attr = " download" if is_mac else ""
+    strip = "" if is_mac else f'''<div class="strip"><div class="wrap"><b>{e(L["strip_b"])}</b><span>{e(L["strip_s"])}</span><a class="btn light sm" href="{L["mac"]}">{e(L["strip_btn"])}</a></div></div>
+'''
     return f'''<!doctype html>
 <html lang="{L["lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(L["title"])}</title>
-<!-- Сгенерировано src/build.py. Правьте тексты там. Все тексты – черновик до манифеста. -->
+<!-- Сгенерировано src/build.py. Правьте тексты там. -->
 <meta name="description" content="{e(L["desc"])}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="{e(L["person_name"])}">
-<link rel="canonical" href="{base}{L["path"]}">
-<link rel="alternate" hreflang="ru" href="{base}/">
-<link rel="alternate" hreflang="en" href="{base}/en/">
-<link rel="alternate" hreflang="x-default" href="{base}/">
+<link rel="canonical" href="{BASE}{L["path"]}">
+<link rel="alternate" hreflang="ru" href="{BASE}{ru}">
+<link rel="alternate" hreflang="en" href="{BASE}{en}">
+<link rel="alternate" hreflang="x-default" href="{BASE}{ru}">
 <meta property="og:site_name" content="Kavana">
 <meta property="og:title" content="{e(L["title"])}">
 <meta property="og:description" content="{e(L["desc"])}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{base}{L["path"]}">
+<meta property="og:url" content="{BASE}{L["path"]}">
 <meta property="og:locale" content="{L["locale"]}">
 <meta property="og:locale:alternate" content="{L["alt_locale"]}">
-<meta property="og:image" content="{base}/assets/og-{L["lang"]}.png">
+<meta property="og:image" content="{BASE}/assets/og-{L["lang"]}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(L["og_alt"])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(L["title"])}">
 <meta name="twitter:description" content="{e(L["desc"])}">
-<meta name="twitter:image" content="{base}/assets/og-{L["lang"]}.png">
+<meta name="twitter:image" content="{BASE}/assets/og-{L["lang"]}.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -241,20 +329,51 @@ def page(L):
 </head>
 <body>
 <a class="skip" href="#main">{e(L["skip"])}</a>
-<div class="strip"><div class="wrap"><b>{e(L["strip_b"])}</b><span>{e(L["strip_s"])}</span><a class="btn light sm" href="#join">{e(L["strip_btn"])}</a></div></div>
-<header class="nav"><div class="wrap">
-  <a class="logo" href="{L["path"]}">{LOGO}Kavana</a>
+{strip}<header class="nav"><div class="wrap">
+  <a class="logo" href="{L.get("home", L["path"])}">{LOGO}Kavana</a>
   <nav class="links" aria-label="{e(L["nav_label"])}">{nav}</nav>
-  <div class="nav-right"><a class="lang" href="{L["other"]}">{L["other_label"]}</a><a class="btn sm" href="#join">{e(L["nav_btn"])}</a></div>
+  <div class="nav-right"><a class="lang" href="{L["other"]}">{L["other_label"]}</a><a class="btn sm" href="{target}"{download_attr}>{e(L["nav_btn"])}</a></div>
 </div></header>
 
 <main id="main">
+'''
+
+def footer(L):
+    cols = "".join('<div><h4>' + e(h) + '</h4><ul>' + "".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in items) + '</ul></div>' for h, items in L["foot_cols"])
+    return f'''</main>
+
+<footer><div class="wrap">
+  <div class="foot"><div><a class="logo" href="{L.get("home", L["path"])}">{LOGO}Kavana</a><p class="about">{e(L["foot_about"])}</p></div>{cols}</div>
+  <div class="copy"><span>{e(L["copy"])}</span><a href="{L["other"]}">{e(L["other_name"])}</a></div>
+</div></footer>
+</body>
+</html>
+'''
+
+def questions(L):
+    return "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for i, (q, ans) in enumerate(L["faq"]))
+
+def page(L):
+    a = L["app"]
+    side = "".join(f'<div class="side-item{" on" if i == 0 else ""}"><span>{e(n)}</span><small>{e(c)}</small></div>' for i, (n, c) in enumerate(a["side"]))
+    tasks = "".join(f'<div class="task{" is-done" if d else ""}"><span class="dot"></span><span class="txt">{e(t)}</span><span class="star{"" if s else " off"}">★</span></div>' for t, d, s in a["tasks"])
+    weeks = '<div class="weeks" aria-hidden="true">' + '<i class="past"></i>' * 3 + '<i class="now"></i><i></i><i></i><i class="rest"></i></div>'
+    feats = ""
+    for i, f in enumerate(L["feats"]):
+        feats += f'''
+      <div class="feature{" flip" if i % 2 else ""}">
+        <div class="f-text"><div class="ficon">{ICONS[i]}</div><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p><a class="btn sm" href="{L["mac"]}">{e(f["btn"])}</a></div>
+        <div class="f-card">{mock(f["mock"], L)}</div>
+      </div>'''
+    steps = "".join(f'<div class="step"><em>{i+1}</em><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(L["steps"]))
+    rhythms = "".join(f'<div class="rhythm"><b>{e(h)}</b><span>{e(t)}</span><p>{e(p)}</p></div>' for h, t, p in L["rhythms"])
+    return header(L) + f'''
   <section class="hero"><div class="wrap">
     <div class="badge"><i>{COMPASS}</i>{e(L["badge"])}</div>
     <h1>{e(L["h1_pre"])}<span class="mark">{e(L["h1_mark"])}{UNDERLINE}</span></h1>
     <p class="lead">{e(L["lead"])}</p>
-    <a class="btn" href="#join">{e(L["cta"])}</a>
-    <p class="note">{e(L["cta_note"])}</p>
+    <a class="btn" href="{L["mac"]}">{e(L["cta"])}</a>
+    <p class="note">{e(L["cta_note"])} · <a class="text-link" href="#file-over-app">File over app ↓</a></p>
     <div class="showcase" aria-hidden="true">
       <div class="app">
         <div class="app-side"><div class="logo">{LOGO}Kavana</div>{side}</div>
@@ -301,46 +420,21 @@ def page(L):
     </div>
   </div></section>
 
-  <section class="sec" id="join" style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><span class="kicker">{e(L["join_k"])}</span><h2>{e(L["join_h"])}</h2><p>{e(L["join_p"])}</p></div>
-    <div class="join">
-      <div class="pass"><div class="logo">{LOGO}Kavana</div><div><h3>{e(L["pass_h"])}</h3><ul>{pass_items}</ul></div></div>
-      <form class="form" id="waitlist" novalidate data-lang="{L["lang"]}">
-        <h3>{e(L["form_h"])}</h3><p>{e(L["form_p"])}</p>
-        <div class="field"><label for="f-contact">{e(L["f_contact"])}</label><input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="{e(L["f_contact_ph"])}" maxlength="120" required></div>
-        <div class="field"><label for="f-name">{e(L["f_name"])} <span>{e(L["f_opt"])}</span></label><input id="f-name" name="name" type="text" autocomplete="given-name" maxlength="80"></div>
-        <div class="field"><label for="f-about">{e(L["f_about"])} <span>{e(L["f_opt"])}</span></label><input id="f-about" name="about" type="text" maxlength="160" placeholder="{e(L["f_about_ph"])}"></div>
-        <div class="hp" aria-hidden="true"><label>{e(L["f_hp"])} <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn accent" type="submit">{e(L["f_btn"])}</button>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-        <p class="form-note">{e(L["f_note"])}</p>
-      </form>
-    </div>
-  </div></section>
-
+{files_panel(L)}
   <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq">
     <h2>{e(L["faq_h"])}</h2>
-    <div>{faq}</div>
+    <div>{questions(L)}</div>
   </div></section>
 
   <section class="sec final" style="padding-top:0"><div class="wrap">
-    <h2>{e(L["final_h"])}</h2><p>{e(L["final_p"])}</p><a class="btn" href="#join">{e(L["cta"])}</a>
+    <h2>{e(L["final_h"])}</h2><p>{e(L["final_p"])}</p><a class="btn" href="{L["mac"]}">{e(L["cta"])}</a>
   </div></section>
-</main>
-
-<footer><div class="wrap">
-  <div class="foot"><div><a class="logo" href="{L["path"]}">{LOGO}Kavana</a><p class="about">{e(L["foot_about"])}</p></div>{cols}</div>
-  <div class="copy"><span>{e(L["copy"])}</span><a href="{L["other"]}">{e(L["other_name"])}</a></div>
-</div></footer>
-<script>window.KAVANA_T = {json.dumps(js, ensure_ascii=False)};</script>
-<script src="/assets/app.js?v={ASSET_V["js"]}" defer></script>
-</body>
-</html>
-'''
+''' + footer(L)
 
 if __name__ == "__main__":
-    for L, out in ((RU, "index.html"), (EN, os.path.join("en", "index.html"))):
-        p = os.path.join(ROOT, out)
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        open(p, "w", encoding="utf-8").write(page(L))
-        print("wrote", out)
+    for L in (RU, EN):
+        for url, render in ((L["path"], page), (L["mac"], mac_page)):
+            path = Path(ROOT, url.strip("/"), "index.html")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(render(L), encoding="utf-8")
+            print("wrote", path.relative_to(ROOT))
