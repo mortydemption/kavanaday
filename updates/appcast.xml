@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Kavana Day</title>
+        <sparkle:bundleIdentifier>com.kavanaday.mac</sparkle:bundleIdentifier>
+        <item>
+            <title>1.8</title>
+            <pubDate>Mon, 14 Dec 2026 11:55:32 +0200</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://kavanaday.com/updates/Kavana-Day-1.8-14.dmg" length="9930082" type="application/octet-stream" sparkle:edSignature="Q3IY4DL1eihx8DnwY70ruu+sJFE6c+HC6L+xohjmGp4cBIAwbEGXr+1IBd6lRBLjQTFaUSQ3YwFu+SLc+dfKCg=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: E/hGJObYN3HGi/KR4o8H9Ew409iR17Tf5JUCQXMR5BU+1jd89jmyyNe2sX9VAGSFeDz2VxGcyINm993EPwowBA==
+length: 1090
+-->
