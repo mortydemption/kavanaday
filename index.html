@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kavanaday.com/#org", "name": "Kavana", "url": "https://kavanaday.com/", "logo": "https://kavanaday.com/assets/logo-512.png", "founder": {"@id": "https://kavanaday.com/#author"}}, {"@type": "Person", "@id": "https://kavanaday.com/#author", "name": "Павел", "jobTitle": "Автор методологии Kavana", "image": "https://kavanaday.com/assets/author.jpg", "worksFor": {"@id": "https://kavanaday.com/#org"}}, {"@type": "WebSite", "@id": "https://kavanaday.com/#website", "url": "https://kavanaday.com/", "name": "Kavana", "inLanguage": ["ru", "en"], "publisher": {"@id": "https://kavanaday.com/#org"}}, {"@type": "WebPage", "@id": "https://kavanaday.com/#webpage", "url": "https://kavanaday.com/", "name": "Kavana – планирование дня, недели и сезона на Mac", "description": "Система планирования, к которой можно вернуться после паузы. Попробуй Kavana Day для Mac. Записи хранятся на твоём Mac в обычных файлах Markdown.", "inLanguage": "ru", "isPartOf": {"@id": "https://kavanaday.com/#website"}, "about": {"@id": "https://kavanaday.com/#method"}, "author": {"@id": "https://kavanaday.com/#author"}, "primaryImageOfPage": "https://kavanaday.com/assets/og-ru.png"}, {"@type": "CreativeWork", "@id": "https://kavanaday.com/#method", "name": "Kavana", "description": "Система планирования, к которой можно вернуться после паузы. Попробуй Kavana Day для Mac. Записи хранятся на твоём Mac в обычных файлах Markdown.", "inLanguage": "ru", "creator": {"@id": "https://kavanaday.com/#author"}, "keywords": "планирование, Kavana Day, три главных дела, дневник для Mac, Markdown, кавана, кева"}, {"@type": "FAQPage", "@id": "https://kavanaday.com/#faq", "inLanguage": "ru", "mainEntity": [{"@type": "Question", "name": "Что такое Kavana?", "acceptedAnswer": {"@type": "Answer", "text": "Метод планирования дня, недели и сезона. Kavana Day – приложение для Mac, где можно попробовать этот метод на примере одного дня и завести собственный дневник."}}, {"@type": "Question", "name": "Чем это отличается от списка дел?", "acceptedAnswer": {"@type": "Answer", "text": "Утром ты выбираешь, на что хочешь оставить время. Затем отмечаешь до трёх главных дел. Вечером решаешь, что перенести на завтра и с чего начать."}}, {"@type": "Question", "name": "Нужен ли Obsidian?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Kavana Day работает самостоятельно. Открой «Пройти обучение» → «Пример за минуту», чтобы попробовать приложение без настройки папок."}}, {"@type": "Question", "name": "Что будет, если я выпаду из ритма?", "acceptedAnswer": {"@type": "Answer", "text": "Начни с сегодняшнего дня. В «Перезапуске» можно проверить договорённости и выбрать одно действие. Заполнять пропуски не нужно."}}, {"@type": "Question", "name": "Где хранятся записи?", "acceptedAnswer": {"@type": "Answer", "text": "В локальной папке на твоём Mac, в файлах Markdown. Их можно открыть любым текстовым редактором. Сохраняй резервную копию всей папки отдельно."}}]}]}</script>
-<link rel="stylesheet" href="/assets/styles.css?v=8db1341f">
+<link rel="stylesheet" href="/assets/styles.css?v=5066b764">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -113,9 +113,16 @@
         <h2>Твои записи останутся с тобой</h2><p>Представь, что через пять лет ты захочешь перечитать сегодняшний день. Даже если к тому времени ты сменишь планировщик, достаточно открыть папку дневника в Finder и выбрать файл по дате.</p><p>Kavana Day сохраняет записи в выбранной тобой папке на Mac. Каждый день – обычный текстовый файл Markdown. Его можно читать и править в другом редакторе без экспорта.</p>
         <a class="text-link" href="https://stephango.com/file-over-app" hreflang="en">Стеф Анго о принципе File over app (на английском) <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="file-card"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Дни <span>/</span> 2026-12-14.md</figcaption>
-        <p>В шесть закрыть ноутбук и испечь яблочный пирог с Лёвой.</p><small>Фрагмент записи из примера</small>
-      </figure>
+      <div>
+        <figure class="file-card"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Дни <span>/</span> 2026-12-14.md</figcaption>
+          <p>В шесть закрыть ноутбук и испечь яблочный пирог с Лёвой.</p><small>Фрагмент записи из примера</small>
+        </figure>
+        <div class="app-privacy" id="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+          <h3>Твои файлы. Твоя приватность. Твоя жизнь.</h3>
+          <p>Без аккаунтов. Без телеметрии. Без отслеживания. Всегда.</p>
+        </div>
+      </div>
     </div>
   </div></section>
   <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq">

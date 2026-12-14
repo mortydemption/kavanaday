@@ -61,6 +61,8 @@ RU = dict(
   files_p="Представь, что через пять лет ты захочешь перечитать сегодняшний день. Даже если к тому времени ты сменишь планировщик, достаточно открыть папку дневника в Finder и выбрать файл по дате.",
   files_detail="Kavana Day сохраняет записи в выбранной тобой папке на Mac. Каждый день – обычный текстовый файл Markdown. Его можно читать и править в другом редакторе без экспорта.",
   files_link="Стеф Анго о принципе File over app (на английском)",
+  privacy_title="Твои файлы. Твоя приватность. Твоя жизнь.",
+  privacy_promise="Без аккаунтов. Без телеметрии. Без отслеживания. Всегда.",
   folder="Дни", sample="В шесть закрыть ноутбук и испечь яблочный пирог с Лёвой.", sample_label="Фрагмент записи из примера",
   faq_h="Вопросы и ответы",
   faq=[
@@ -116,6 +118,8 @@ EN = dict(
   files_p="Imagine wanting to read today’s entry five years from now. Even if you’ve switched planners by then, just open your journal folder in Finder and look for the date.",
   files_detail="Kavana Day saves each day as a plain Markdown file in a folder you choose on your Mac. You can read and edit it in another text editor without exporting anything.",
   files_link="Read File over app by Steph Ango",
+  privacy_title="Your files. Your privacy. Your life.",
+  privacy_promise="No accounts. No telemetry. No tracking. Ever.",
   folder="Дни", sample="Close the laptop at six and bake an apple pie with Leo.", sample_label="Excerpt from the sample day",
   faq_h="Questions, answered",
   faq=[
@@ -212,9 +216,16 @@ def files_panel(L):
         <h2>{e(L["files_h"])}</h2><p>{e(L["files_p"])}</p><p>{e(L["files_detail"])}</p>
         <a class="text-link" href="{source}" hreflang="en">{e(L["files_link"])} <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="file-card"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>{e(L["folder"])} <span>/</span> 2026-12-14.md</figcaption>
-        <p>{e(L["sample"])}</p><small>{e(L["sample_label"])}</small>
-      </figure>
+      <div>
+        <figure class="file-card"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>{e(L["folder"])} <span>/</span> 2026-12-14.md</figcaption>
+          <p>{e(L["sample"])}</p><small>{e(L["sample_label"])}</small>
+        </figure>
+        <div class="app-privacy" id="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+          <h3>{e(L["privacy_title"])}</h3>
+          <p>{e(L["privacy_promise"])}</p>
+        </div>
+      </div>
     </div>
   </div></section>'''
 

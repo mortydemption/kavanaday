@@ -268,6 +268,10 @@ footer { background: var(--soft); padding: 56px 0 36px; font-size: 15px; }
 .file-card svg { width: 21px; height: 21px; flex: none; }
 .file-card span { color: #a3b6ad; }
 .file-card p { font: 400 clamp(22px, 2.25vw, 30px)/1.35 var(--serif); margin-block: 26px; color: var(--ink); }
+.app-privacy { margin-top: 32px; text-align: center; text-wrap: balance; }
+.app-privacy svg { display: block; width: 22px; height: 22px; margin: 0 auto 10px; color: var(--accent); }
+.app-privacy h3 { color: var(--accent-2); font-size: clamp(18px, 1.65vw, 21px); line-height: 1.3; }
+.app-privacy p { margin-top: 6px; font-size: 15px; line-height: 1.5; }
 .checksum { display: block; overflow-wrap: anywhere; font-size: 14px; padding: 16px; background: var(--soft); border-radius: 12px; margin-bottom: 16px; }
 @media (max-width: 980px) {
   .links { gap: 16px; font-size: 14px; }
