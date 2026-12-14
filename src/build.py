@@ -29,23 +29,23 @@ RU = dict(
   h1_pre="Система, к которой хочется ", h1_mark="возвращаться",
   lead="Kavana держит дела короткими ритмами, а намерение даёт им смысл. Пять минут утром, полчаса в неделю. Выпал на неделю – просто вернись: догонять ничего не нужно.",
   cta="Скачать для Mac", cta_note="macOS 14 или новее · Без аккаунта",
-  app=dict(side=[("Сегодня", "3"), ("Входящие", "7"), ("Неделя", ""), ("Сезон", ""), ("Проекты", "4"), ("Ревью", "")],
-           date="Четверг, 18 марта", greet="Доброе утро", intent_l="Кавана дня", intent="Сделать главное спокойно, без спешки",
-           tasks=[("Написать первый абзац манифеста", True, True), ("Созвон с командой в 14:00", False, True), ("Подготовить обложку", False, True), ("Ответить на письма", False, False)],
-           s1=("2 из 3", "главных дел сделано"), s2=("78%", "счёт недели"), s3="Сезон 1 · неделя 4 из 6"),
+  zoom="Увеличить снимок", close="Закрыть",
+  screen_alt=dict(
+    today="Kavana Day, экран «Сегодня». Намерение дня, предложение перенести правки и список дел.",
+    day="Два из трёх главных дел выполнены. Осталось купить яблоки по дороге домой.",
+    season="Экран «Сезон» с датами шести рабочих недель и началом недели отдыха.",
+    restart="Экран «Перезапуск» с выбором первого действия после перерыва.",
+    note="Утро следующего дня. Над планом появилась вчерашняя записка о прогулке до школы.",
+  ),
   sec1_k="Как устроено", sec1_h="Новый подход к продуктивности", sec1_p="Kavana соединяет дела, цели и ритмы в одну спокойную систему. Она держит тебя в тонусе, но не наказывает за пропуски.",
   feats=[
     dict(h="Три главных дела в день", p="Отметь звёздочкой до трёх дел, на которые хочешь оставить время. Если сегодня важна только одна вещь, начни с неё.", btn="Хочу так же",
-         mock="day"),
+         screen="day"),
     dict(h="Сезоны по шесть недель", p="Год делится на сезоны: шесть недель работы и неделя паузы. До трёх целей с понятным результатом. Достаточно долго, чтобы сделать важное, и достаточно коротко, чтобы не потерять фокус.", btn="Спланировать сезон",
-         mock="season"),
-    dict(h="Мягкий возврат", p="Пропустил неделю? Оставь пустые дни как есть. Выдели десять минут, чтобы проверить договорённости, выбрать главное и сделать первый шаг.", btn="Вернуться в ритм", mock="restart"),
-    dict(h="Записка себе на утро", p="Вечером оставь себе одну строку о том, где остановился. Она появится, когда ты начнёшь следующий день, даже если между записями прошла неделя.", btn="Попробовать на Mac", mock="note"),
+         screen="season"),
+    dict(h="Мягкий возврат", p="Пропустил неделю? Оставь пустые дни как есть. Выдели десять минут, чтобы проверить договорённости, выбрать главное и сделать первый шаг.", btn="Вернуться в ритм", screen="restart"),
+    dict(h="Записка себе на утро", p="Вечером оставь себе одну строку о том, где остановился. Она появится, когда ты начнёшь следующий день, даже если между записями прошла неделя.", btn="Попробовать на Mac", screen="note"),
   ],
-  m_day=dict(t="Сегодня", s="Три главных уже выбраны", rows=[("Манифест: первый абзац", True), ("Обложка для статьи", True), ("Ревью недели", True), ("Купить домен", False)], toast="Чтобы выбрать другое дело, сними одну звезду."),
-  m_season=dict(t="Сезон 1", s="Неделя 4 из 6 · пауза через 2 недели", goals=[("Выпустить сборник", "10 глав", 64), ("Написать манифест", "готовый текст", 40), ("Ритм каждый день", "5 из 7 дней", 80)]),
-  m_restart=dict(t="Перезапуск за 10 минут", s="Последняя запись 12 дней назад, ничего страшного", rows=[("Проверить договорённости", "что ещё актуально", True), ("Что сейчас важнее всего?", "одна фраза", True), ("Три главных на сегодня", "выбрать", False)]),
-  m_note=("Вечер", "На сегодня достаточно. Черновик готов.", "Записка себе", "Начни с третьего абзаца. Там не хватает примера."),
   sec2_k="Цикл", sec2_h="Четыре шага, которые держат всё остальное",
   steps=[("Поймать", "Всё, что пришло в голову, падает во Входящие. Решать сразу не нужно."), ("Выбрать", "Раз в день разбираешь: сделать, запланировать, сохранить или отпустить."), ("Сделать", "Три главных дела. Каждое ведёт к проекту, проект к цели сезона."), ("Сверить", "Короткие ревью по ритмам правят и план, и саму систему.")],
   rhythms=[("День", "5 минут утром, 3 вечером", "Намерение, три главных, вечером строка о дне."), ("Неделя", "30 минут", "Счёт недели, хвосты, результаты на неделю."), ("Сезон", "6 недель и пауза", "До трёх целей с проверяемым результатом."), ("Год", "полдня", "Сферы жизни и то, кем хочешь стать.")],
@@ -85,21 +85,21 @@ EN = dict(
   h1_pre="A system you actually want to ", h1_mark="come back to",
   lead="Kavana keeps your work moving with short rhythms, and intention gives it meaning. Five minutes in the morning, thirty minutes a week. Missed a week? Just come back. There is nothing to catch up on.",
   cta="Download for Mac", cta_note="macOS 14 or later · No account required",
-  app=dict(side=[("Today", "3"), ("Inbox", "7"), ("Week", ""), ("Season", ""), ("Projects", "4"), ("Reviews", "")],
-           date="Thursday, March 18", greet="Good morning", intent_l="Today's kavana", intent="Do the important thing, calmly",
-           tasks=[("Write the first paragraph of the manifesto", True, True), ("Team call at 2 pm", False, True), ("Prepare the cover", False, True), ("Reply to email", False, False)],
-           s1=("2 of 3", "main tasks done"), s2=("78%", "weekly score"), s3="Season 1 · week 4 of 6"),
+  zoom="Enlarge screenshot", close="Close",
+  screen_alt=dict(
+    today="Today in Kavana Day, with a daily intention, a suggestion to reschedule edits and a task list.",
+    day="Two of three priorities are done. Picking up apples on the way home is still on the list.",
+    season="Season view showing six weeks of work and the dates of the rest week.",
+    restart="Restart view with a choice of first steps after a break.",
+    note="The next morning, a note about walking to school appears above the daily plan.",
+  ),
   sec1_k="How it works", sec1_h="A new approach to productivity", sec1_p="Kavana brings tasks, goals and rhythms into one calm system. It keeps you going without punishing you for the days you miss.",
   feats=[
-    dict(h="Three main tasks a day", p="Star up to three tasks you want to make time for. If only one thing matters today, start there.", btn="I want this", mock="day"),
-    dict(h="Six-week seasons", p="The year is split into seasons: six weeks of work and one week of rest. Up to three goals with a clear result. Long enough to finish something real, short enough to stay focused.", btn="Plan a season", mock="season"),
-    dict(h="A gentle return", p="Missed a week? Leave those days blank. Take ten minutes to check your commitments, choose what matters and take one step.", btn="Get back on track", mock="restart"),
-    dict(h="A note for tomorrow", p="Before you finish for the day, write one line about where you left off. It’ll be there the next time you start a day, even if a week goes by.", btn="Try it on Mac", mock="note"),
+    dict(h="Three main tasks a day", p="Star up to three tasks you want to make time for. If only one thing matters today, start there.", btn="I want this", screen="day"),
+    dict(h="Six-week seasons", p="The year is split into seasons: six weeks of work and one week of rest. Up to three goals with a clear result. Long enough to finish something real, short enough to stay focused.", btn="Plan a season", screen="season"),
+    dict(h="A gentle return", p="Missed a week? Leave those days blank. Take ten minutes to check your commitments, choose what matters and take one step.", btn="Get back on track", screen="restart"),
+    dict(h="A note for tomorrow", p="Before you finish for the day, write one line about where you left off. It’ll be there the next time you start a day, even if a week goes by.", btn="Try it on Mac", screen="note"),
   ],
-  m_day=dict(t="Today", s="Three main tasks picked", rows=[("Manifesto: first paragraph", True), ("Article cover", True), ("Weekly review", True), ("Buy the domain", False)], toast="Remove a star to choose a different priority."),
-  m_season=dict(t="Season 1", s="Week 4 of 6 · rest week in 2 weeks", goals=[("Publish a collection", "10 chapters", 64), ("Write the manifesto", "final text", 40), ("Daily rhythm", "5 of 7 days", 80)]),
-  m_restart=dict(t="10-minute restart", s="Last entry 12 days ago, and that's fine", rows=[("Check commitments", "what still matters", True), ("What matters most right now?", "one sentence", True), ("Three main tasks for today", "pick them", False)]),
-  m_note=("Evening", "The draft is done. That’s enough for today.", "Note to self", "Start at paragraph three. It needs an example."),
   sec2_k="The cycle", sec2_h="Four steps that hold everything else",
   steps=[("Capture", "Anything on your mind lands in the Inbox. No decisions yet."), ("Choose", "Once a day you sort it: do, schedule, keep, or let go."), ("Do", "Three main tasks. Each leads to a project, each project to a season goal."), ("Review", "Short reviews on a rhythm adjust the plan and the system itself.")],
   rhythms=[("Day", "5 min morning, 3 min evening", "An intention, three main tasks, one line about the day."), ("Week", "30 minutes", "Weekly score, loose ends, outcomes for next week."), ("Season", "6 weeks + rest", "Up to three goals with a result you can check."), ("Year", "half a day", "Areas of life and who you want to become.")],
@@ -131,22 +131,14 @@ EN = dict(
 
 e = html.escape
 
-def mock(kind, L):
-    if kind == "day":
-        m = L["m_day"]
-        rows = "".join(f'<div class="task"><span class="dot"></span><span class="txt">{e(t)}</span><span class="star{"" if s else " off"}">★</span></div>' for t, s in m["rows"])
-        return f'<div class="mock"><div class="mock-title">{e(m["t"])}</div><div class="mock-sub">{e(m["s"])}</div>{rows}<div class="toast">{e(m["toast"])}</div></div>'
-    if kind == "season":
-        m = L["m_season"]
-        goals = "".join(f'<div class="goal"><div class="goal-row"><b>{e(g)}</b><small>{e(r)}</small></div><div class="bar"><i style="width:{p}%"></i></div></div>' for g, r, p in m["goals"])
-        weeks = '<div class="weeks" aria-hidden="true">' + '<i class="past"></i>' * 3 + '<i class="now"></i><i></i><i></i><i class="rest"></i></div>'
-        return f'<div class="mock"><div class="mock-title">{e(m["t"])}</div><div class="mock-sub">{e(m["s"])}</div>{weeks}<div style="height:10px"></div>{goals}</div>'
-    if kind == "restart":
-        m = L["m_restart"]
-        rows = "".join(f'<div class="check{" ok" if ok else ""}"><span class="box"></span><div>{e(t)}<small>{e(s)}</small></div></div>' for t, s, ok in m["rows"])
-        return f'<div class="mock"><div class="mock-title">{e(m["t"])}</div><div class="mock-sub">{e(m["s"])}</div>{rows}</div>'
-    label, line, title, note = map(e, L["m_note"])
-    return f'<div class="mock"><div class="mock-title">{label}</div><p>{line}</p><div class="letter"><b>{title}</b><p>{note}</p></div></div>'
+def screenshot(kind, L):
+    # The hero and priorities are two views of the same native Today screenshot.
+    asset = {"day": "today", "note": "morning"}.get(kind, kind)
+    path = f"assets/screens/{asset}-{L['lang']}.webp"
+    loading = 'fetchpriority="high"' if kind == "today" else 'loading="lazy"'
+    return (f'<div class="screen screen-{kind}">'
+            f'<img src="/{path}?v={_h(path)}" width="2426" height="1790" '
+            f'{loading} decoding="async" alt="{e(L["screen_alt"][kind])}"></div>')
 
 def _h(p):
     return hashlib.md5(open(os.path.join(ROOT, p), "rb").read()).hexdigest()[:8]
@@ -354,16 +346,12 @@ def questions(L):
     return "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for i, (q, ans) in enumerate(L["faq"]))
 
 def page(L):
-    a = L["app"]
-    side = "".join(f'<div class="side-item{" on" if i == 0 else ""}"><span>{e(n)}</span><small>{e(c)}</small></div>' for i, (n, c) in enumerate(a["side"]))
-    tasks = "".join(f'<div class="task{" is-done" if d else ""}"><span class="dot"></span><span class="txt">{e(t)}</span><span class="star{"" if s else " off"}">★</span></div>' for t, d, s in a["tasks"])
-    weeks = '<div class="weeks" aria-hidden="true">' + '<i class="past"></i>' * 3 + '<i class="now"></i><i></i><i></i><i class="rest"></i></div>'
     feats = ""
     for i, f in enumerate(L["feats"]):
         feats += f'''
       <div class="feature{" flip" if i % 2 else ""}">
         <div class="f-text"><div class="ficon">{ICONS[i]}</div><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p><a class="btn sm" href="{L["mac"]}">{e(f["btn"])}</a></div>
-        <div class="f-card">{mock(f["mock"], L)}</div>
+        <div class="f-card">{screenshot(f["screen"], L)}</div>
       </div>'''
     steps = "".join(f'<div class="step"><em>{i+1}</em><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(L["steps"]))
     rhythms = "".join(f'<div class="rhythm"><b>{e(h)}</b><span>{e(t)}</span><p>{e(p)}</p></div>' for h, t, p in L["rhythms"])
@@ -374,18 +362,7 @@ def page(L):
     <p class="lead">{e(L["lead"])}</p>
     <a class="btn" href="{L["mac"]}">{e(L["cta"])}</a>
     <p class="note">{e(L["cta_note"])} · <a class="text-link" href="#file-over-app">File over app ↓</a></p>
-    <div class="showcase" aria-hidden="true">
-      <div class="app">
-        <div class="app-side"><div class="logo">{LOGO}Kavana</div>{side}</div>
-        <div class="app-main"><div class="app-date">{e(a["date"])}</div><div class="app-greet">{e(a["greet"])}</div>
-          <div class="intent"><small>{e(a["intent_l"])}</small>{e(a["intent"])}</div>{tasks}</div>
-        <div class="app-aside">
-          <div class="stat"><b>{e(a["s1"][0])}</b><small>{e(a["s1"][1])}</small></div>
-          <div class="stat"><b>{e(a["s2"][0])}</b><small>{e(a["s2"][1])}</small></div>
-          <div class="stat"><small>{e(a["s3"])}</small>{weeks}</div>
-        </div>
-      </div>
-    </div>
+    <div class="showcase">{screenshot("today", L)}</div>
   </div></section>
 
   <section class="sec" id="how"><div class="wrap">
@@ -429,6 +406,11 @@ def page(L):
   <section class="sec final" style="padding-top:0"><div class="wrap">
     <h2>{e(L["final_h"])}</h2><p>{e(L["final_p"])}</p><a class="btn" href="{L["mac"]}">{e(L["cta"])}</a>
   </div></section>
+  <dialog class="screen-viewer" aria-label="Kavana Day" data-zoom="{e(L["zoom"])}">
+    <div class="screen-toolbar"><b>Kavana Day</b><button class="btn" type="button" autofocus>{e(L["close"])} ×</button></div>
+    <div class="screen-viewport"></div>
+  </dialog>
+  <script src="/assets/screens.js?v={_h('assets/screens.js')}" defer></script>
 ''' + footer(L)
 
 if __name__ == "__main__":
