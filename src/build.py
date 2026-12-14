@@ -28,6 +28,7 @@ RU = dict(
   badge="Планирование дня, недели и сезона",
   h1_pre="Система, к которой хочется ", h1_mark="возвращаться",
   lead="Kavana держит дела короткими ритмами, а намерение даёт им смысл. Пять минут утром, полчаса в неделю. Выпал на неделю – просто вернись: догонять ничего не нужно.",
+  platforms="Windows и Linux", soon="Скоро",
   cta="Скачать для Mac", cta_note="macOS 14 или новее · Без аккаунта",
   zoom="Увеличить снимок", close="Закрыть",
   screen_alt=dict(
@@ -65,7 +66,7 @@ RU = dict(
   faq=[
     ("Что такое Kavana?", "Метод планирования дня, недели и сезона. Kavana Day – приложение для Mac, где можно попробовать этот метод на примере одного дня и завести собственный дневник."),
     ("Чем это отличается от списка дел?", "Утром ты выбираешь, на что хочешь оставить время. Затем отмечаешь до трёх главных дел. Вечером решаешь, что перенести на завтра и с чего начать."),
-    ("Нужен ли Obsidian?", "Нет. Kavana Day работает самостоятельно. Выбери «Прожить день с Павлом», чтобы попробовать приложение без настройки папок."),
+    ("Нужен ли Obsidian?", "Нет. Kavana Day работает самостоятельно. Открой «Пройти обучение» → «Пример за минуту», чтобы попробовать приложение без настройки папок."),
     ("Что будет, если я выпаду из ритма?", "Начни с сегодняшнего дня. В «Перезапуске» можно проверить договорённости и выбрать одно действие. Заполнять пропуски не нужно."),
     ("Где хранятся записи?", "В локальной папке на твоём Mac, в файлах Markdown. Их можно открыть любым текстовым редактором. Сохраняй резервную копию всей папки отдельно."),
   ],
@@ -84,6 +85,7 @@ EN = dict(
   badge="Daily, weekly and seasonal planning",
   h1_pre="A system you actually want to ", h1_mark="come back to",
   lead="Kavana keeps your work moving with short rhythms, and intention gives it meaning. Five minutes in the morning, thirty minutes a week. Missed a week? Just come back. There is nothing to catch up on.",
+  platforms="Windows and Linux", soon="Soon",
   cta="Download for Mac", cta_note="macOS 14 or later · No account required",
   zoom="Enlarge screenshot", close="Close",
   screen_alt=dict(
@@ -119,7 +121,7 @@ EN = dict(
   faq=[
     ("What is Kavana?", "A method for planning your day, week and season. Kavana Day is the Mac app where you can try a sample day and start a journal of your own."),
     ("How is it different from a to-do list?", "Start with what you want to make time for. Pick up to three priorities. In the evening, decide what to carry over and where to start tomorrow."),
-    ("Do I need Obsidian?", "No. Kavana Day runs on its own. Choose “Try Pavel’s day” to explore it without setting up a folder."),
+    ("Do I need Obsidian?", "No. Kavana Day runs on its own. Choose “Take the tour” → “One-minute example” to explore it without setting up a folder."),
     ("What if I miss a week?", "Start with today. Restart helps you revisit commitments and choose one action. Leave the missed days blank."),
     ("Where are my entries stored?", "In a local folder on your Mac, as Markdown files. You can open them in any text editor. Keep a separate backup of the whole folder."),
   ],
@@ -171,7 +173,7 @@ MAC_RU = dict(
   files_hint="Записи хранятся на твоём Mac", preview="Приветственный экран Kavana Day с примером дня",
   go="Первый запуск", step_title="Попробуй один день", step_desc="Регистрация не нужна. Для знакомства хватит встроенного примера.",
   instructions=[("Установи", "Открой скачанный DMG и перетащи Kavana Day в «Программы». Если у тебя уже есть Kavana Day, сначала закрой приложение."),
-                ("Открой пример", "Запусти Kavana Day из «Программ» и выбери «Прожить день с Павлом». Все дела уже внутри. Можно попробовать, ничего не сохраняя в свой дневник."),
+                ("Открой пример", "Открой Kavana Day из «Программ» и выбери «Пройти обучение» → «Вечер и записка» → «Попробуйте в примере». Учебные записи не сохраняются."),
                 ("Перейди к утру", "Оставь себе записку «Начни с третьего абзаца». Получилось найти её на следующее утро? В примере оба дня можно пройти сразу.")],
   help="На каком шаге пришлось задуматься?", feedback="Рассказать Павлу в Telegram", privacy="Личные записи присылать не нужно.",
   faq_h="Полезно знать", verify="Проверить скачанный файл", verify_text="Сравни SHA-256 образа с контрольной суммой ниже. Версия доступна в ленте обновлений приложения.", feed="Лента обновлений",
@@ -191,7 +193,7 @@ MAC_EN = dict(
   files_hint="Your journal stays on your Mac", preview="Kavana Day welcome screen with a sample day",
   go="Getting started", step_title="Try a day in Kavana", step_desc="No account needed. The sample day comes with its own tasks.",
   instructions=[("Install the app", "Open the downloaded DMG and drag Kavana Day to Applications. If you already have a copy running, quit it first."),
-                ("Open the example", "Open Kavana Day from Applications and choose “Try Pavel’s day”. For English, press ⌘, and choose English under Язык / Language."),
+                ("Open the example", "Open Kavana Day from Applications. Choose “Take the tour” → “Evening & letter” → “Try in the sample”. You can switch languages in Settings (⌘,)."),
                 ("Look ahead", "Leave yourself a note that says “Start at paragraph three”. Can you find it the next morning? You can try both days in one sitting.")],
   help="Where did you get stuck?", feedback="Tell Pavel on Telegram", privacy="Please keep your journal entries private.",
   faq_h="Good to know", verify="Verify the download", verify_text="Compare the SHA-256 hash of the disk image with the checksum below. You can also find this version in the app’s update feed.", feed="Update feed",
@@ -216,6 +218,10 @@ def files_panel(L):
     </div>
   </div></section>'''
 
+def upcoming(L):
+    return (f'<div class="upcoming"><span>{e(L["platforms"])}</span> '
+            f'<strong>{e(L["soon"])}</strong></div>')
+
 def mac_page(L):
     ru = L["lang"] == "ru"
     other = EN if ru else RU
@@ -234,9 +240,10 @@ def mac_page(L):
       <p class="lead">{e(M["intro"])}</p>
       <a class="btn download" download href="{dmg}"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{e(M["download"])}</a>
       <small>{e(M["requirements"])}<br>{e(M["format"])}</small>
+      {upcoming(M)}
       <a class="text-link" href="#file-over-app">{e(M["files_hint"])} <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="window"><div aria-hidden="true"><i></i><i></i><i></i></div><img fetchpriority="high" width="900" height="664" src="/assets/welcome-{L['lang']}.png" alt="{e(M['preview'])}"></div>
+    <div class="window"><div aria-hidden="true"><i></i><i></i><i></i></div><img fetchpriority="high" width="900" height="664" src="/assets/welcome-{L['lang']}.png?v={_h('assets/welcome-' + L['lang'] + '.png')}" alt="{e(M['preview'])}"></div>
   </div></section>
   <section id="start" class="sec start"><div class="wrap">
     <div class="sec-head"><span class="kicker">{e(M["go"])}</span><h2>{e(M["step_title"])}</h2><p>{e(M["step_desc"])}</p></div>
@@ -362,6 +369,7 @@ def page(L):
     <p class="lead">{e(L["lead"])}</p>
     <a class="btn" href="{L["mac"]}">{e(L["cta"])}</a>
     <p class="note">{e(L["cta_note"])} · <a class="text-link" href="#file-over-app">File over app ↓</a></p>
+    {upcoming(L)}
     <div class="showcase">{screenshot("today", L)}</div>
   </div></section>
 
@@ -405,6 +413,7 @@ def page(L):
 
   <section class="sec final" style="padding-top:0"><div class="wrap">
     <h2>{e(L["final_h"])}</h2><p>{e(L["final_p"])}</p><a class="btn" href="{L["mac"]}">{e(L["cta"])}</a>
+    {upcoming(L)}
   </div></section>
   <dialog class="screen-viewer" aria-label="Kavana Day" data-zoom="{e(L["zoom"])}">
     <div class="screen-toolbar"><b>Kavana Day</b><button class="btn" type="button" autofocus>{e(L["close"])} ×</button></div>
